@@ -1,6 +1,6 @@
 # Roblox Asset Library
 
-Reusable assets, code and lessons packed up from **Catch a Cat Cafe** (Nov 22 2026) for the next Roblox game. The game repo is `derekburnz/Cat-Cafe`; the agent setup and workflows starter is `derekburnz/Roblox-Game-Template`, so this library holds what that template does not.
+Reusable assets, code and lessons packed up from **Catch a Cat Cafe** (Nov 22 2026, topped up Nov 30) for the next Roblox game. The game repo is `derekburnz/Cat-Cafe`; the agent setup and workflows starter is `derekburnz/Roblox-Game-Template`, so this library holds what that template does not.
 
 Tags used below: **Generic** works in any game as is, **Reskin** needs new names or colours, **Cat Cafe** is kept as reference.
 
@@ -16,15 +16,18 @@ Tags used below: **Generic** works in any game as is, **Reskin** needs new names
 | `models/items/` | Nets, bowls, food and drinks, crates (with golden twins), gifts, treats, props | Reskin |
 | `models/npcs/` | Customers (standing and seated), townsfolk, dealer, collector, mystery visitor | Reskin |
 | `models/materials-wall-floor-styles/` | 72 wall and floor style models, palette and textures | Generic |
+| `models/render-tools/` | Blender scripts that turn any `.model.json` here into cut-outs and lit scenes for thumbnails and posters, plus the rainbow coat painter and the carried "loaf" pose | Generic |
 | `models/blender-generators/` | The Python that builds every model above (`common.py` Builder, `palette.py`, `rbx_export.py`, `build_all.py`, QA and contact sheets). Change a palette or bevel and rebuild everything | Generic |
 | `menus/luau-ui-kit/` | The whole client UI: `Theme`, `Scale` (phone sizing), `Components/` (MenuFamily, Modal, Panel, Button, gamepad nav, dim plus arrow, toasts) and 105 `Screens/` including AskCard and TipCard | Generic kit, Reskin screens |
 | `menus/icons/` | Every UI icon set, store cards, currency icons, area pictures | Reskin |
-| `menus/posters-and-loading/` | Update posters, loading screen news, event launch art | Cat Cafe |
+| `menus/posters-and-loading/` | Update posters (up to Christmas Nov 29), loading screen news, event launch art | Cat Cafe |
 | `menus/mockups/` | Design mockups and before and after pictures for every menu (`design-agent/`) | reference |
 | `menus/UI-best-practices.md` | The written UI guide | Generic |
-| `thumbnails-and-icons/` | Game icon history, Home thumbnail sets, all dated store art, the build scripts, the Home results reads, and `RESULTS.md` with what worked | lessons Generic |
+| `thumbnails-and-icons/` | Game icon history, Home thumbnail sets (up to the Christmas set of Nov 29), all dated store art (cast sheets, held cat turnarounds), the build scripts, the Home results reads, and `RESULTS.md` with what worked | lessons Generic |
 | `effects/` | `luau-effects/` (tween and particle presets, guide arrow, cutscene shell, rarity glow, sky, card flips, cat motion), headless animation preview, trailer camera rig | Generic |
+| `effects/cat-animations/` | Every cat animation as code (walk, gallop, companion follow, cafe walk with tray, sleep, loaf, stretch, groom, held in arms, stuck in a trap, being petted), with a preview video of each and a README table of which file and which `Presets` numbers make it | Generic |
 | `code/` | Saving (ProfileStore, DataService, schema), typed remotes with rate limiter and guard, telemetry funnels, products and passes, codes, leaderboards, daily and playtime gifts, bug reports, perf watch, live flags, test kit, cloud checks (UI gate), Open Cloud scripts and every GitHub workflow | Generic after renames |
+| `video-kit/` | The short video kit: blocky character with face sets, world sets from our models, shot list to frames, cut and mix tools, the playbook, and the worked videos. Sound effects left out (license unknown) | Reskin |
 | `audio/` | 82 original sounds and music made from code (`synth/`), the upload script, audio gate and the client audio module | Generic, all original |
 | `guides/` | Style guide (104 swatch palette), bugs never to repeat, module map, save safety, comps, monetization, onboarding funnel, store page, analytics plan | reference |
 
