@@ -16,10 +16,11 @@ The kit Growth used for the short story videos (TikTok, Shorts) in Nov 2026: a R
 ## Setup
 - Needs Blender (or the `bpy` pip module) and ffmpeg.
 - `catbridge.py` reads the cat models through `CATCAFE_BLENDER`. Point it at `models/blender-generators/` here, or the game's `assets/cat-cafe/blender`.
-- Voice: `tools/eleven.py` reads `ELEVENLABS_API_KEY` from the environment only. No key is in this repo. The voice we picked was Kokoro "adam" pitched up 4 semitones with a wobble; no cloning of real voices.
+- Voice: `tools/eleven.py` reads `ELEVENLABS_API_KEY` from the environment only. No key is in this repo. The voice we picked was Kokoro "adam" with the Alien effect and a wobble, pitched up 3 semitones on Nov 28 and raised to 4 on Nov 30; no cloning of real voices.
 
 ## Left out on purpose
 - `rs/sfx/` sound effects: their licenses are not known, so they are not here. `tools/sfxprep.py` and `tools/mix.py` still expect an `sfx/` folder; fill it with sounds you have the rights to.
+- Outside music: `tools/kit.py` used to point at a third-party track. It is empty now; `tools/finish.py` uses the first file in `rs/music/` (our own jukebox track) or `--music`.
 - Rendered frames and big video files. Rerun the tools to rebuild them.
 
 Tag: Reskin (swap faces, sets and cats for the next game).

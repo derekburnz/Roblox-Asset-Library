@@ -14,7 +14,7 @@ DEFAULTS = {
     "sfx_model": "eleven_text_to_sound_v2",
     "whisper_python": "",                 # a python that has faster-whisper; empty = the python running the tool
     "whisper_model": "medium.en",
-    "music_url": "https://www.youtube.com/watch?v=ecvbCDTcAco",  # TEMPOREX - Numbers
+    "music_url": "",                      # unused; finish.py takes the first track in music/ (ours) or --music
     "music_speed": 1.5,
     "music_mode": "tempo",                # tempo = same pitch, speed = pitched up
     "caption_font": "Fredoka One",                 # empty = Segoe UI Black on Windows, Arial Black elsewhere
