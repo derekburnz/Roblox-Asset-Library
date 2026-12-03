@@ -29,7 +29,7 @@ Tags used below: **Generic** works in any game as is, **Reskin** needs new names
 | `code/` | Saving (ProfileStore, DataService, schema), typed remotes with rate limiter and guard, telemetry funnels, products and passes, codes, leaderboards, daily and playtime gifts, bug reports, perf watch, live flags, test kit, cloud checks (UI gate), Open Cloud scripts and every GitHub workflow | Generic after renames |
 | `video-kit/` | The short video kit: blocky character with face sets, world sets from our models, shot list to frames, cut and mix tools, the playbook, and the worked videos. Sound effects left out (license unknown) | Reskin |
 | `audio/` | 82 original sounds and music made from code (`synth/`), the upload script, audio gate and the client audio module | Generic, all original |
-| `guides/` | Style guide (104 swatch palette), bugs never to repeat, module map, save safety, comps, monetization, onboarding funnel, store page, analytics plan | reference |
+| `guides/` | Style guide (104 swatch palette), walking NPCs that never come apart (`customers-in-one-piece.md`), bugs never to repeat, module map, save safety, comps, monetization, onboarding funnel, store page, analytics plan | reference |
 
 ## How to use a model
 - `.model.json` files are part built Roblox models. Drop one into a Rojo project (for example under `ReplicatedStorage.Assets`) or open it with Rojo. No uploads needed, so they work in any game.
