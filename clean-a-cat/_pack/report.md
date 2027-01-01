@@ -153,6 +153,14 @@ The game's universe, place and group ids, in 69 files (149 places). In a page th
 | `clean-a-cat/video-kit/videos/which-cat-first/post.md` | 1 |
 | `clean-a-cat/video-kit/videos/wind-up-cat/post.md` | 1 |
 
+## Corrections
+
+Wrong statements put right in the copy (`CORRECTIONS` in `pack.py`):
+
+- `clean-a-cat/code/server/Vendor/ProfileStore.luau`: ProfileStore's own LICENSE is Apache-2.0, not MIT
+- `clean-a-cat/code/server/README.md`: ProfileStore's own LICENSE is Apache-2.0, not MIT
+
+
 ## Links in the copied pages
 
 | Links | What happened |

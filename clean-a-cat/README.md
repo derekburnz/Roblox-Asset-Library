@@ -33,4 +33,4 @@ No secret is in this pack. The game's universe, place and group ids were taken o
 1,265 files of the game repo were left out, each for a reason, and so were some folders of the shared folder and of the PC. The list and the reasons: [LEFT-OUT.md](LEFT-OUT.md).
 
 ## License
-[LICENSE](LICENSE) is the game repo's own: the code is MIT, and the models, pictures, sounds, videos and written content are Derek's with all rights reserved. Third-party files keep their own licenses, each beside its file: ProfileStore, Trove and spr (MIT) in `code/`, the Blender check script (MIT) in `models/blender-generators/_third_party/`, and the Fredoka font license in the group art folder.
+[LICENSE](LICENSE) is the game repo's own: the code is MIT, and the models, pictures, sounds, videos and written content are Derek's with all rights reserved. Third-party files keep their own licenses, each beside its file: ProfileStore (Apache-2.0) and Trove and spr (MIT) in `code/`, the Blender check script (MIT) in `models/blender-generators/_third_party/`, and the Fredoka font license in the group art folder.

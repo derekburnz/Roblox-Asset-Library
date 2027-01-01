@@ -35,7 +35,11 @@ LIB = HERE.parents[1]
 
 
 def rows() -> list[tuple[str, str]]:
+    # manifest.tsv is written by pack.py. added.tsv lists the few files added here by hand that belong beside a copied
+    # file (a license text), in the same two columns.
     lines = (HERE / "manifest.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    if (HERE / "added.tsv").exists():
+        lines += (HERE / "added.tsv").read_text(encoding="utf-8").splitlines()[1:]
     return [tuple(line.split("\t")) for line in lines if line]  # type: ignore[misc]
 
 

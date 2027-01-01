@@ -13,7 +13,8 @@ What it does, in order:
   3. In every copied text file, takes out the game's universe, place and group ids (IDS below).
   4. In every copied Markdown page, rewrites each relative link: to the file's new place here when it was copied, and
      to the game repo at the packed commit when it was not. A link that was already broken is left and reported.
-  5. Writes `manifest.tsv` (game repo path, path here), `left-out.tsv` (game repo path, reason) and `report.md`.
+  5. Puts right the few wrong statements listed in CORRECTIONS (a license named wrongly).
+  6. Writes `manifest.tsv` (game repo path, path here), `left-out.tsv` (game repo path, reason) and `report.md`.
 
 `unpack.py` reads the manifest the other way and puts any part back into the game repo's own layout, which is what
 the generators, checks and tests expect.
@@ -162,6 +163,25 @@ if not VAULT.is_dir():
     MEMORY = ROOT / "clean-a-cat" / "guides" / "library" / "memory"
 """
 VAULT_HOME = "vault/README.md"
+
+# Wrong statements in copied files that this library must not repeat: (path here, old, new, why). Each is put right
+# after the copy, so a top up keeps the fix until the game repo itself is fixed (then the old text is gone and the
+# line is skipped).
+CORRECTIONS = [
+    (
+        f"{PACK}/code/server/Vendor/ProfileStore.luau",
+        "https://github.com/MadStudioRoblox/ProfileStore (MIT).",
+        "https://github.com/MadStudioRoblox/ProfileStore (Apache-2.0, text in ProfileStore.LICENSE.md; the first two "
+        "lines are ours).",
+        "ProfileStore's own LICENSE is Apache-2.0, not MIT",
+    ),
+    (
+        f"{PACK}/code/server/README.md",
+        "(`ProfileStore.luau`, MIT)",
+        "(`ProfileStore.luau`, Apache-2.0, text in `Vendor/ProfileStore.LICENSE.md`)",
+        "ProfileStore's own LICENSE is Apache-2.0, not MIT",
+    ),
+]
 VAULT_PREFACE = HERE / "vault-preface.txt"
 
 LINK_RE = re.compile(r"(!?\[[^\]\n]*\]\()([^)\s]+)((?:\s+\"[^\"\n]*\")?\))")
@@ -327,7 +347,15 @@ def main() -> int:
         if mark:
             (LIB / VAULT_HOME).write_text(head + mark + "\n" + note.strip() + "\n" + body, encoding="utf-8")
 
-    # 5. the records
+    corrected = []
+    for d, old, new, why in CORRECTIONS:
+        path = LIB / d
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        if old in text:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            corrected.append((d, why))
+
+    # 6. the records
     with (HERE / "manifest.tsv").open("w", encoding="utf-8") as out:
         out.write(f"# {GAME_REPO}@{sha} ({when})\there\n")
         for f in sorted(manifest):
@@ -374,6 +402,10 @@ def main() -> int:
         "|---|---|",
     ]
     lines += [f"| `{d}` | {n} |" for d, n in sorted(ids_out)]
+    if corrected:
+        lines += ["", "## Corrections", "", "Wrong statements put right in the copy (`CORRECTIONS` in `pack.py`):", ""]
+        lines += [f"- `{d}`: {why}" for d, why in corrected]
+        lines += [""]
     lines += ["", "## Links in the copied pages", "", "| Links | What happened |", "|---|---|"]
     lines += [f"| {n} | {k} |" for k, n in link_stats.most_common()]
     if broken:

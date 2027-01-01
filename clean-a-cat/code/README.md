@@ -24,7 +24,7 @@ The rest of Clean a Cat's code: the server, the shared rules, the tests, the too
 | Open Cloud: publish, switches, badges, codes, health and error reads, a restart with a countdown, asset upload and permissions | `tools/opencloud/`, with the workflow of the same name in `workflows/` |
 | Repo flow: auto-merge, the claim check, publish and publish watch, nightly checks, the vault workflows, the pre-push hook | `workflows/`, `tools/githooks/pre-push`, `tools/prepush.sh`, `tools/claim.sh` |
 
-Vendored, each with its license beside it: `server/Vendor/ProfileStore.luau`, `shared/Vendor/Trove.luau`, `shared/Vendor/spr.luau` (all MIT).
+Vendored, each with its license text beside it: `server/Vendor/ProfileStore.luau` (Apache-2.0, `ProfileStore.LICENSE.md`), `shared/Vendor/Trove.luau` and `shared/Vendor/spr.luau` (MIT). The game's own note called ProfileStore MIT. Its repo says Apache-2.0, so the note is put right here.
 
 ## To run any of it
 The tools were written for the game repo's layout. Put the files back first:

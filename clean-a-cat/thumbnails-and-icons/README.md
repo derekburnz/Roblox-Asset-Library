@@ -10,7 +10,7 @@ The store icon, the thumbnails, the ad pictures and the group art of Clean a Cat
 | [ads-2026-12-24-full-set/](ads-2026-12-24-full-set/) | The same ad test at full size: `CATS/`, `SPA/`, `STYLE/` and `all-12-ads.jpg` |
 | [store/](store/) | The first picked set (Nov 26), the store description of Dec 8 and Dec 10, and the social profile picture |
 | [history/](history/) | Older rounds with their before and after sheets: Nov 26, Nov 27 (with image gate sheets), Nov 28, Nov 29, the second set and the final icon and thumbnails |
-| [group-and-social/](group-and-social/) | The group's icon and banner options from two rounds with a review sheet, and the social profile picture. `Fredoka-OFL.txt` is the font's license |
+| [group-and-social/](group-and-social/) | The group's icon and banner options from two rounds with a review sheet, and the social profile picture. `model/source/` has the two scripts that drew the group art and `Fredoka-OFL.txt`, the font's license (the font file itself is not here) |
 | [event-picture/](event-picture/) | The winter event picture at full size |
 
 ## The scripts that drew them
