@@ -1,0 +1,13 @@
+montage5_wash 26.3 31.0 2.0 zoom
+raw1_walkin 0 1.875 1 hud
+fivestar_wash_photo 29 47.5 4.933 none
+fivestar_wash_photo 59.6 62.5 1.237 none
+fivestar_wash_photo 70.95 71.35 0.853 none
+fivestar_wash_photo 74.3 77.11 1 recap
+montage1_wash 24 31.5 5.333 zoom
+montage3_wash 21.5 28.5 4.978 zoom
+montage4_wash 23.5 30.0 4.622 zoom
+montage2_wash 26 31 5.333 zoom
+counter_cats_waiting 0 0.9375 1 hud
+montage3_wash 55.6 56.6 1.0667 zoom
+montage4_wash 57.6 61.08 1 zoompush
