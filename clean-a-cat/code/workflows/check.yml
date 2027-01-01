@@ -1,0 +1,808 @@
+# The check gate on every pull request and on every push to main: the Rokit tools (gate) and the Node tests (tests).
+# On a pull request GitHub checks out the PR merged with the newest main, so the gate tests what main would
+# become, not the branch alone.
+#
+# Required checks: main's ruleset (docs/setup-guide.md step 9) requires the jobs `gate` and `tests` below by name.
+# Never rename them and never add `paths` filters to the pull_request trigger: a required check that does not report
+# leaves auto-merge waiting forever. To skip work on some pull requests, skip steps inside the job instead.
+#
+# Speed (2026-12-06, the owner: the tests took up to 20 minutes). The tests ran in one job, one step after another.
+# They now run side by side on machines of their own: `quick` (types, unit tests, two of the line checks), `motion`
+# (the third line check) and `ui` (the UI gate, a machine or two per screen size). The required job `tests` only adds them up: green
+# when every part passed, red when any part failed, was cancelled or did not run. Nothing was taken out: every step
+# that ran before runs now.
+# A machine here does the work of about two cores (the first run of this layout, 2026-12-06: three line checks side
+# by side each took twice their time alone, and four UI gate sizes on one machine took as long as before). So no
+# machine gets more than two line checks.
+# The UI gate is split by size and by part of the scene list (issue 3865). A scene can read what the scenes before it
+# left behind, so the parts are fixed in uigate.mjs (partsOf, partNames) and are the same on GitHub and on a PC.
+#
+# Work that already passed is not done twice. Each required job keeps a small marker in the Actions cache once
+# everything passed, named after a hash of the files the checks read (everything in the repo but docs/, library/,
+# .claude/, the root *.md files and LICENSE: see tools/check-inputs.sh and .github/scripts/docs-paths.sh). A later
+# run over the very same files skips the work and reports green in under a minute: arming auto-merge (auto_merge_enabled starts a second run), a re-run, and a pull
+# request or a merge that only changes documents. Any change to a file the checks read gives a new hash, no marker,
+# and a full run. A marker kept by a run on main is seen by every pull request; one kept by a pull request only by
+# that pull request (GitHub's cache rule). If the cache cannot be read or written the jobs run in full.
+#
+# Quick and full (Derek, 2026-12-08, issue 2095: "I also don't want them running any longer than 3 minutes"; the UI
+# gate "as a batch overnight"). A pull request and a push to main run the QUICK set: the gate job, strict types, the
+# unit tests and the small rule checks, about two minutes. The FULL set adds the map check, the three line checks and
+# the UI gate on every size (about ten minutes). It runs every night on main (schedule), on any hand run (Run
+# workflow; the input `commit` checks an older commit of main), and it is required before live: each full pass keeps a
+# run artifact named full-check-passed-<sha>, and publish.yml refuses a live publish of a commit without one. Quick and
+# full passes keep separate markers, so a quick pass never lets a full run skip anything.
+#
+# A pass ready for live (issue 4248). The full set really takes about 90 minutes of 28 machines, so waiting for it
+# after Derek said "send it to live" made every live push slow. full-watch.yml now starts the full set by itself on
+# main's newest green commit, one run at a time, and each full pass is also kept under the hash of the files the
+# checks read (full-check-passed-inputs-<hash>), which publish.yml takes for a commit that differs only in documents.
+# Nothing was taken out of the full set and a live publish still needs a full pass of its files.
+# No schedule since Dec 31, 2026 (issue 5431): Derek left the game. Pull requests, pushes to main, hand runs and the runs
+# full-watch.yml starts are as before; only the nightly run is gone.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, auto_merge_enabled]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Full sha of a main commit to check in full (empty: the tip). A live publish needs a full pass on its commit."
+        type: string
+        default: ""
+      quick:
+        description: "Only the quick set, as a pull request gets (the dev watch and automerge ask for it). Never enough for a live publish."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # (issue 4329) The full runs that start by themselves, the nightly one and the rolling one full-watch.sh starts (as
+  # github-actions[bot]), share a group, so the second waits for the first: each takes about 25 of the 40 machines, and
+  # side by side on 2026-12-24 they held all of them for 40 minutes while main's own check and the dev publish waited.
+  # A run a person starts, and the bot's quick runs, start at once.
+  group: >-
+    ${{ github.event_name == 'push' && 'check-main'
+    || (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quick && github.actor == 'github-actions[bot]')) && 'check-full'
+    || format('check-{0}', github.event.pull_request.number || github.run_id) }}
+  # Only a new push to the PR cancels a run in progress. Arming auto-merge (auto_merge_enabled) queues behind the
+  # running check instead of cancelling it: every cancelled run shows as a red X and a failure email to the owner,
+  # though nothing failed (2026-11-26, about 50 a day).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+
+env:
+  GAME_DIR: games/clean-a-cat
+
+jobs:
+  gate:
+    name: Rojo sourcemap, luau-lsp, Selene, StyLua
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
+
+      - name: Hash the files the checks read
+        id: inputs
+        run: |
+          hash=$(bash "$GAME_DIR/tools/check-inputs.sh")
+          [ -n "$hash" ]
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+
+      # Never skipped on a push to main: that run also keeps Selene's Roblox list for cloud threads (below).
+      - name: Have these exact files already passed this job?
+        id: passed
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .check-passed
+          key: check-passed-gate-v2-${{ steps.inputs.outputs.hash }}
+          lookup-only: true
+
+      - name: Say so when the steps below are skipped
+        if: steps.passed.outputs.cache-hit == 'true'
+        working-directory: ${{ github.workspace }}
+        run: |
+          echo "Skipped: the files this job reads (hash ${{ steps.inputs.outputs.hash }}) already passed it in an earlier run." >> "$GITHUB_STEP_SUMMARY"
+
+      # The installer and `rokit install` look releases up through the GitHub API. With the job's own token the
+      # rate limit is per repo, far above the unauthenticated limit shared by a runner IP. A refused download is tried
+      # again inside the script (issue 4504).
+      - name: Install Rokit and the pinned toolchain (rokit.toml)
+        if: steps.passed.outputs.cache-hit != 'true'
+        env:
+          GITHUB_PAT: ${{ github.token }}
+        run: |
+          script="$GAME_DIR/tools/install-rokit.sh"
+          # a commit from before issue 4504 does not hold the script: take main's
+          if [ ! -f "$script" ]; then
+            git fetch --no-tags --depth=1 origin main
+            git show "FETCH_HEAD:$script" >"$RUNNER_TEMP/install-rokit.sh"
+            script="$RUNNER_TEMP/install-rokit.sh"
+          fi
+          bash "$script"
+
+      - name: Run the check gate
+        if: steps.passed.outputs.cache-hit != 'true'
+        working-directory: ${{ env.GAME_DIR }}
+        run: bash ./check.sh
+
+      # Every new picture, sound or mesh id must be owned by the Creampuff Games group: one a person's account owns
+      # does not load for players in the group's game (Derek, 2026-11-27). Only the ids this pull request adds are
+      # read (Open Cloud Assets API, the group key's asset:read), so a PR with none needs no key and no calls.
+      - name: New asset ids are owned by the group
+        if: github.event_name == 'pull_request' && steps.passed.outputs.cache-hit != 'true'
+        env:
+          ROBLOX_PUBLISH_KEY: ${{ secrets.ROBLOX_GROUP_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          bash "$GAME_DIR/tools/opencloud/asset-permissions.sh" owners FETCH_HEAD
+
+      # Selene's Roblox list (roblox.yml) cannot be fetched from a cloud thread (its downloader does not trust the
+      # proxy's certificate), so main's copy is kept: as this artifact, then as a release asset (job keep-selene-std).
+      - name: Write Selene's Roblox list into the game folder
+        if: github.event_name == 'push'
+        continue-on-error: true # a helper file: a failed fetch must never turn main red or hold the dev publish
+        working-directory: ${{ env.GAME_DIR }}
+        run: selene generate-roblox-std
+
+      - name: Keep Selene's Roblox list for cloud threads
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: selene-roblox-std
+          path: ${{ env.GAME_DIR }}/roblox.yml
+          retention-days: 30
+          if-no-files-found: warn
+
+      # Last: only reached when every step above passed. Kept on main's runs too (a push, or the run automerge.sh
+      # starts by hand after its merge), so a pull request that changes no file the checks read finds main's marker.
+      - name: Remember that these files passed this job
+        if: steps.passed.outputs.cache-hit != 'true'
+        working-directory: ${{ github.workspace }}
+        run: mkdir -p .check-passed && echo "${{ steps.inputs.outputs.hash }}" > .check-passed/gate
+
+      - name: Keep that in the Actions cache
+        if: steps.passed.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .check-passed
+          key: check-passed-gate-v2-${{ steps.inputs.outputs.hash }}
+
+  # Copies main's roblox.yml to the release selene-std, where tools/prepush.sh downloads it (a cloud thread cannot
+  # reach run artifacts' storage, but it can reach release downloads). Not a required check, and it can never turn
+  # main red or hold the dev publish: every failure here is ignored.
+  keep-selene-std:
+    name: Keep Selene's Roblox list for cloud threads
+    if: github.event_name == 'push'
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: selene-roblox-std
+
+      - name: Upload it to the release selene-std
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -s roblox.yml ] || { echo "no roblox.yml this run"; exit 0; }
+          gh release view selene-std >/dev/null 2>&1 || gh release create selene-std --prerelease --latest=false \
+            --target "$GITHUB_SHA" --title "Selene Roblox list (tooling, not a game release)" \
+            --notes "Selene's roblox.yml from main's last check run, for tools/prepush.sh on cloud threads. Replaced on every push to main."
+          gh release upload selene-std roblox.yml --clobber
+
+  # Reads the cache once for the tests: when these exact files already passed them, every job below it is skipped and
+  # `tests` reports green. The checkout fetches no file contents (the hash only needs the list of files).
+  plan:
+    name: Have these exact files already passed the tests?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      hash: ${{ steps.inputs.outputs.hash }}
+      skip: ${{ steps.passed.outputs.cache-hit == 'true' && 'true' || 'false' }}
+      full: ${{ steps.inputs.outputs.full }}
+      sha: ${{ steps.inputs.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
+          filter: blob:none
+          sparse-checkout: |
+            games/clean-a-cat/tools/check-inputs.sh
+            .github/scripts/docs-paths.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Hash the files the checks read
+        id: inputs
+        env:
+          QUICK: ${{ inputs.quick }}
+        run: |
+          hash=$(bash "$GAME_DIR/tools/check-inputs.sh")
+          [ -n "$hash" ]
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          # the full set on the nightly run and on hand runs; the quick set on pull requests, pushes and hand runs that
+          # ask for it (issue 4085: the dev watch's own runs were full ones and filled GitHub's machines)
+          case "$GITHUB_EVENT_NAME:$QUICK" in
+          workflow_dispatch:true) echo "full=false" >> "$GITHUB_OUTPUT"; mode=quick ;;
+          schedule:* | workflow_dispatch:*) echo "full=true" >> "$GITHUB_OUTPUT"; mode=full ;;
+          *) echo "full=false" >> "$GITHUB_OUTPUT"; mode=quick ;;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "This run checks $(git rev-parse --short HEAD) with the $mode set." >> "$GITHUB_STEP_SUMMARY"
+
+      # A run started by hand (workflow_dispatch) never skips: it is how to ask for a full run. It still keeps its
+      # marker at the end.
+      - name: Have these exact files already passed the tests?
+        id: passed
+        if: github.event_name != 'workflow_dispatch'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .check-passed
+          key: check-passed-tests-${{ steps.inputs.outputs.mode }}-v3-${{ steps.inputs.outputs.hash }}
+          lookup-only: true
+
+      - name: Say so when the tests are skipped
+        if: steps.passed.outputs.cache-hit == 'true'
+        run: |
+          echo "Skipped: the files the tests read (hash ${{ steps.inputs.outputs.hash }}) already passed them in an earlier run." >> "$GITHUB_STEP_SUMMARY"
+
+  quick:
+    name: Strict types, unit tests, line checks
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    # 40, like `motion` below. A run takes 15 to 31 minutes by how fast its machine is, and lower limits stopped good
+    # runs (24 in issues 4520 and 4526, 30 in issue 5079).
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      pull-requests: read # (issue 4236) the vault checks read the pull request's body
+    defaults:
+      run:
+        working-directory: ${{ env.GAME_DIR }}/tools/cloudcheck
+    steps:
+      # (issue 5079) a checkout once hung for the job's whole 30 minutes: stopped after 3 (it takes seconds), tried again
+      - uses: actions/checkout@v5
+        id: checkout
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          ref: ${{ inputs.commit }}
+      - name: Check out again if that failed or hung
+        if: steps.checkout.outcome != 'success'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ env.GAME_DIR }}/tools/cloudcheck/package-lock.json
+
+      - run: npm ci
+
+      - name: Strict type check of src and tests
+        run: node analyze.mjs --tests
+
+      - name: Unit tests (tests/specs)
+        run: node run-tests.mjs
+
+      # The rule the required job `tests` adds the parts up with, run against every mix of results: green only when
+      # every part passed, or when `plan` found these exact files passed before and nothing ran.
+      - name: The adding-up rule is red unless every part passed
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/check-parts-test.sh"
+
+      # Issue 1579, step two: Model-Agent's gate on the flat customer models (every part a direct child with its
+      # piece, every joint named, the part count right). A model that fails would be drawn short of a part.
+      - name: Flat model gate
+        working-directory: ${{ github.workspace }}
+        run: python3 assets/clean-a-cat/blender/flat_gate.py
+
+      # Issue 1803 item 16 (kept after its trial, issue 3133): each spa plot with its street is walked from the spawn on
+      # a 1 stud grid, and every place people stand and every station must be reachable; the self test blocks a line
+      # mat and must see it reported. About 20 seconds each.
+      - name: Map check, every spa walkable (full set only)
+        if: needs.plan.outputs.full == 'true'
+        run: node mapcheck.mjs && node mapcheck.mjs --selftest
+
+      # Issue 3593: every town station ring walked onto and off with the real WalkUpController (the UI gate and the
+      # navigation crawler never start it): its window must open on the ring and close off it, before and after the
+      # free pet gift is claimed, and a window a stand's hand prompt opens must close on walking away. Findings with an
+      # open issue are listed in ringcheck-known.txt. About 50 seconds; the self test (ringDoorCat off, issue 3309:
+      # every ring must then be reported) runs in the full set.
+      - name: Ring check self test (full set only)
+        if: needs.plan.outputs.full == 'true'
+        run: node ringcheck.mjs --selftest
+
+      # Issues 4354 and 4355: what every client holds in ReplicatedStorage. The models only the server clones are out of
+      # it before the first player joins, and after an hour of six players' customers no more cats are out than were had
+      # in the last quarter hour, with no cat in play ever missing its models. About 15 seconds an hour played; three
+      # hours and the self test (stashMore and stashBack off: both must be reported) run in the full set.
+      - name: Stash check, three hours and the self test (full set only)
+        if: needs.plan.outputs.full == 'true'
+        run: node stashcheck.mjs --hours 3 && node stashcheck.mjs --selftest
+
+      # Issue 4241 (project rule: no menu opens by itself; 25+ issues on the vault page menu-opens-by-itself): every
+      # client controller started the way Main.client starts them, with dev's switches, nothing tapped and four
+      # minutes passed, as a new player and as a returning one: no window may be open. A window that may open by
+      # itself is a line with its reason in joincheck-known.txt. About 2 minutes; the self test (a window opened
+      # from a timer must be reported) runs in the full set.
+      - name: Join check self test (full set only)
+        if: needs.plan.outputs.full == 'true'
+        run: node joincheck.mjs --selftest
+
+      # Issue 4542: ads brought slow devices that stood still for over 15 seconds while joining (issue 4514) and every
+      # check was green. The game's own Main.client runs with dev's switches, as a new and as a returning player, and
+      # the reads and writes of each frame are counted, the same number on any machine; a frame over the cap fails and
+      # the files that did it are named. About 45 seconds. The self test (the fixes of issue 4514 off one at a time:
+      # each must be reported) runs in the full set.
+      - name: Freeze check self test (full set only)
+        if: needs.plan.outputs.full == 'true'
+        timeout-minutes: 5
+        run: node freezecheck.mjs --selftest
+
+      # Issue 4457: the whole server, its real save code included, started as Main.server does with dev's switches and
+      # played at random from a fixed seed: washes, pets and crates, every build and Market offer, players coming and
+      # going. What happened must match the check's own sums, and no error may be raised. On 2026-12-25 several bugs sat
+      # between services that each passed their own tests. Four plays, a process each, about a minute and a half. The
+      # longer plays with three seeds and the self test (five fixes off: each bug must be reported) run in the full set.
+      - name: Play check, longer, and its self test (full set only)
+        if: needs.plan.outputs.full == 'true'
+        timeout-minutes: 12
+        run: node playcheck.mjs --full && node playcheck.mjs --selftest
+
+      # The five checks above, side by side: in turn they left most of the machine's cores idle (issue 4457). Each
+      # one's lines are printed whole under its name, and any red one fails the step.
+      - name: Ring, stash, join, freeze and play checks
+        timeout-minutes: 10
+        run: node sidebyside.mjs ringcheck.mjs stashcheck.mjs joincheck.mjs freezecheck.mjs playcheck.mjs
+
+      # Issue 3944 (Derek, 2026-12-22: "finishing builds still puts your camera in walls do a qa check for every build
+      # and level and make sure this is perfect"): the camera of every build finish scene and Spa Level scene, picked
+      # by the game's own code (BuildScene.viewOf, BuildScene.levelShot, BuildMoment.shotOf) in the placed spa with
+      # dev's switches, from six sides of each build on a phone, a desktop and a tablet screen, one process per
+      # screen. Fails when a camera is inside something, something near fills the screen, the build is out of sight
+      # or a build with a model gets no camera scene. About 3 minutes. The full set (twelve sides and the self test)
+      # runs in the job `motion`.
+      - name: Scene check, every build finish and Spa Level camera in the clear
+        if: needs.plan.outputs.full != 'true'
+        timeout-minutes: 8
+        run: node scenecheck.mjs --quick
+
+      # Issue 4031 (Derek, 2026-12-16: "lots of the menus seem to get more laggy overtime"): the real UI at the phone
+      # size with dev's switches does one thing over and over (Pets, Index and Build opened, closed and redrawn from
+      # new data, the Shop, Quests, the Cat Hotel and the HUD's waiting faces opened and closed) and nothing may keep
+      # growing: instances, connections, waiting threads, endless tweens. Every window also has a cap on what one open
+      # builds (issue 4273). Five rounds a case in four processes, about
+      # 2 minutes. Twenty rounds and the self test run in the job `motion`.
+      - name: Leak check, menus opened and redrawn over and over
+        if: needs.plan.outputs.full != 'true'
+        timeout-minutes: 8
+        run: node leakcheck.mjs --quick
+
+      # Issue 4242: the UI gate's `wordsonly` rule (a button with words and no picture) on made-up buttons, under a
+      # second. The rule itself is a warning in the gate's report until today's buttons are fixed or listed.
+      - name: UI gate words-only button rule
+        run: node uigate-wordsonly-test.mjs
+
+      # Every scene of every gated UI size is on exactly one machine of the `ui` job below (about 20 seconds).
+      - name: Every UI gate scene runs once at every size
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/check-sizes-test.sh"
+
+      # Issue 2988: Roblox tracks at most 100 custom event names; a name past that is dropped with no error.
+      - name: Custom event names stay inside Roblox's budget
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/event-names-check.sh"
+
+      # The merge script (.github/scripts/automerge.sh) merges an upload gate pull request with nobody pressing
+      # anything, so its rule is run against a pretend GitHub with every case that must not merge.
+      - name: The automerge rules merge only what they should
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/automerge-test.sh"
+
+      # Issue 4243: a store sale price run that names no keys must change nothing (one such run halved every pass
+      # and product). No network: the script's own cases with the price calls swapped for a recorder.
+      - name: Store setup refuses a sale price run that names no items
+        working-directory: ${{ github.workspace }}
+        run: python3 "$GAME_DIR/tools/opencloud/store-setup.py" --selftest
+
+      # Issues 4362, 4541, 4540: the health workflow's log is public, so its scripts may only print words, never a player number or an error's text.
+      - name: The health, ads and errors reads print words only
+        working-directory: ${{ github.workspace }}
+        run: |
+          python3 -I "$GAME_DIR/tools/opencloud/health.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/ads.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/errors.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/system_gap.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/push.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/sales.py" --selftest
+          python3 -I "$GAME_DIR/tools/opencloud/memory.py" --selftest
+
+      # Issue 5413: install may only save a key that can send notifications and do nothing else. No network.
+      - name: The notify-key install refuses a key that can do more
+        working-directory: ${{ github.workspace }}
+        run: python3 -I "$GAME_DIR/tools/opencloud/notify-key.py" --selftest
+
+      # Issue 4556: the morning report may call work cut off only when it is, and never leaves a part out.
+      - name: Night report self test
+        working-directory: ${{ github.workspace }}
+        run: python3 -I "$GAME_DIR/tools/night-report.py" --selftest
+
+      # Issue 4624: the list of old switches reads the flags logs right and holds back what must stay. No network.
+      - name: Old switches list self test
+        working-directory: ${{ github.workspace }}
+        run: python3 -I "$GAME_DIR/tools/switch-age.py" --selftest
+
+      # Issue 4361: GitHub refuses a label with a description over 100 characters, which turned repo-labels red on
+      # main after the merge.
+      - name: The labels file is one GitHub takes
+        working-directory: ${{ github.workspace }}
+        run: python3 -I .github/scripts/labels-check.py
+
+      - name: Dev watch test (starts nothing while a check is queued, only the quick set otherwise)
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/publish-watch-test.sh"
+
+      # Issue 4248: the watch that keeps a full pass ready for live, against a pretend GitHub: one full run at a time,
+      # none for files that already passed or went red twice, none while machines are short.
+      - name: Full check watch test (one full run at a time, never for files that already passed)
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/full-watch-test.sh"
+
+      # Issue 4640: the workflow that finishes a live push once its full check passed, against a pretend GitHub: the publish
+      # and then the switches, and nothing without a pass, off main or without the owner's words.
+      - name: Waiting live push test (publishes only a passed commit of main, never with a restart)
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/live-when-ready-test.sh"
+
+      - name: Rokit install test (a refused download is tried again)
+        working-directory: ${{ github.workspace }}
+        run: bash "$GAME_DIR/tools/install-rokit-test.sh"
+
+      # Issue 3257: the lines of library/vault/checks.md a script can catch (scratch files, vendored changes, cut-off
+      # files, switch rules, a new UI file with no gate scene), on what this pull request changes: the merge commit
+      # against its first parent, which is main. The self test runs on every event so the rules themselves stay right.
+      # Issue 4236 added: key and id shapes, a remote one side never names, a function nobody calls, two trap
+      # patterns, and the screen check line in the body of a UI or effects pull request. The body is read from
+      # GitHub at run time, not from the event, so a job run again after the body was edited sees the new words. It
+      # is never printed. When GitHub does not answer, the body check is left out: it must not turn a run red.
+      - name: Vault checks a script can catch
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          bash "$GAME_DIR/tools/vault-checks.sh" --selftest
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # the merge commit with both parents, by sha: `--deepen=1` left HEAD^1 unreadable on some first runs
+            # (issue 3475)
+            git fetch -q --depth=2 origin "$GITHUB_SHA"
+            body_args=()
+            body_file="$RUNNER_TEMP/pr-body.txt"
+            if gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""' >"$body_file" 2>/dev/null; then
+              body_args=(--body "$body_file")
+            else
+              echo "::notice::Could not read the pull request body; the screen check line was not checked."
+            fi
+            bash "$GAME_DIR/tools/vault-checks.sh" "${body_args[@]}" HEAD^1 HEAD
+          fi
+
+      # Issue 2855: a UI gate scene file's switches are put back before the next file (probe scene files, one size,
+      # about 15 seconds).
+      - name: UI gate scene files cannot leak switches
+        run: node uigate-switch-test.mjs
+
+      # Issue 1579: the customers each device builds from the server's records, in the fake game. Two runs, side by
+      # side (linechecks.mjs --quick), each printed whole under its own heading and each stopped by name after 6
+      # minutes; the third run is the job `motion`.
+      # - jointed (step one alone: flatCustomers off, what turning step two off leaves): the jointed models, moved
+      #   whole by the walk. Fails if a customer is built before all of it arrived or a part moves against it at all.
+      # - flat, with every switch dev has on: the flat models, drawn by Motion-FX's CustomerFigure. Every part must
+      #   stay in its piece, every piece on its joint and the carrier on the hand, to rounding, through a walk in, a
+      #   step up, a leave walked off and the owner waiting by the door.
+      - name: Line checks (jointed, flat as dev has them; full set only)
+        if: needs.plan.outputs.full == 'true'
+        timeout-minutes: 8
+        run: node linechecks.mjs --quick
+
+  # The third line check: the flat customers with the game's own EffectsController running (the crate's set-down and
+  # the cats' idles on those customers), judged as well by the dev game's own split counter (switch figureWatch).
+  motion:
+    name: Line check, flat customers, every effect running
+    needs: plan
+    if: needs.plan.outputs.skip != 'true' && needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40 # (issue 4031) 25 before the leak check's twenty rounds joined
+    defaults:
+      run:
+        working-directory: ${{ env.GAME_DIR }}/tools/cloudcheck
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ env.GAME_DIR }}/tools/cloudcheck/package-lock.json
+
+      - run: npm ci
+
+      - name: Line check, flat customers, every effect running
+        timeout-minutes: 6
+        run: node linecheck.mjs --motion
+
+      # Issue 3944: the scene check from twelve sides of every build (see the job `quick`), and its self test: with
+      # sceneSure and sceneClear off the old camera must be reported at the builds by a wall.
+      - name: Scene check, every build finish and Spa Level camera in the clear (twelve sides)
+        timeout-minutes: 12
+        run: node scenecheck.mjs
+      - name: Scene check self test
+        timeout-minutes: 4
+        run: node scenecheck.mjs --selftest
+
+      # Issue 4016: one builder seen at every build (the spa drawn again mid-build, a finish scene holding his copy,
+      # a second build ending), and its self test: with builderOne off the second builder must be reported.
+      # Issue 4050: with the Second Builder pass a builder at each of two builds, never more than two.
+      - name: Builder check, one builder seen at every build
+        timeout-minutes: 5
+        run: node buildercheck.mjs
+      - name: Builder check self test
+        timeout-minutes: 5
+        run: node buildercheck.mjs --selftest
+
+      # Issue 4142: the first build's finish plays from the server's BuildFinished to the last frame (camera scene,
+      # a builder who hammers, the tub dropping in and lit, the pill, everything put back), and its self test: with
+      # finishShow off a new save's finish must be reported as showing nothing.
+      # Issue 4159: every other offered build is played the same way (about 4 minutes).
+      - name: Finish check, the first build's finish shows
+        timeout-minutes: 10
+        run: node finishcheck.mjs
+      - name: Finish check self test
+        timeout-minutes: 4
+        run: node finishcheck.mjs --selftest
+
+      # Issue 4031: the leak check with twenty rounds a case (see the job `quick`), and its self test: seven cases
+      # that break it on purpose, one per count, one over its build cap (issue 4273) and one that never ends (5128), must each be reported.
+      - name: Leak check, menus opened and redrawn over and over (twenty rounds)
+        timeout-minutes: 15
+        run: node leakcheck.mjs
+      - name: Leak check self test
+        timeout-minutes: 4
+        run: node leakcheck.mjs --selftest
+
+  # The UI gate, one screen size or half of one per machine. uigate.mjs builds every size in contiguous parts of the
+  # scene list, each in a process and fresh state of its own and checked against its own baseline keys, so the
+  # machines together check exactly what one run of every size checks (--sizes with --parts).
+  # Issue 3865: the full check took 80 to 90 minutes on 2026-12-21 and 22 and went red on time limits (issues 3255,
+  # 3311, 3695, 3830 and 3856 raised them one by one). The sizes in dev's switch state (issue 1465; eight since issue 4512) were the
+  # slowest, 50 to 90 minutes though each filled its machine's four cores, so each has two machines, four parts on
+  # each. The others ran in one process, 32 to 85 minutes; each now has a machine and runs in two parts.
+  # Issue 4705: at the largest text size the shortest phone hit the 120 minute limit and the phone took 108, so those two
+  # sizes run two parts on a machine: four machines and two.
+  # That is 31 machines; 37 jobs have been seen running at once here (2026-12-21), so pull requests still get theirs.
+  # Issue 5075: one of those quarters hit the limit again. A part alone on a machine ran no faster than two side by
+  # side, so more machines for the same parts would not have helped. Two thirds of a scene's time went on one walk of
+  # the tree before every layout (ui-shim.luau, `layers`); without it a part takes about half as long.
+  # A size too slow again: time a scene's steps first (open, watch, close), then smaller parts (DEV_PARTS in
+  # uigate.mjs), not a longer limit.
+  ui:
+    name: UI gate, ${{ matrix.machine.name }}
+    needs: plan
+    if: needs.plan.outputs.skip != 'true' && needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120 # the same size can take twice as long on a slow runner (issue 3856)
+    strategy:
+      fail-fast: false # a finding on phones should not hide one on tablets
+      matrix:
+        machine:
+          # sizes-begin (tools/check-sizes-test.sh: every scene of every gated size on exactly one machine)
+          - { id: notchdev-1, name: "phone with a notch in dev's switch state, half 1", sizes: 'notchdev', parts: '1-4' }
+          - { id: notchdev-2, name: "phone with a notch in dev's switch state, half 2", sizes: 'notchdev', parts: '5-8' }
+          - { id: phonedev-1, name: "phone in dev's switch state, half 1", sizes: 'phonedev', parts: '1-4' }
+          - { id: phonedev-2, name: "phone in dev's switch state, half 2", sizes: 'phonedev', parts: '5-8' }
+          - { id: ipadminidev-1, name: "iPad mini in dev's switch state, half 1", sizes: 'ipadminidev', parts: '1-4' }
+          - { id: ipadminidev-2, name: "iPad mini in dev's switch state, half 2", sizes: 'ipadminidev', parts: '5-8' }
+          - { id: fire7dev-1, name: "Fire tablet in dev's switch state, half 1", sizes: 'fire7dev', parts: '1-4' }
+          - { id: fire7dev-2, name: "Fire tablet in dev's switch state, half 2", sizes: 'fire7dev', parts: '5-8' }
+          - { id: smallphonedev-1, name: "small phone in dev's switch state, half 1", sizes: 'smallphonedev', parts: '1-4' }
+          - { id: smallphonedev-2, name: "small phone in dev's switch state, half 2", sizes: 'smallphonedev', parts: '5-8' }
+          - { id: a06dev-1, name: "shortest phone in dev's switch state, half 1", sizes: 'a06dev', parts: '1-4' }
+          - { id: a06dev-2, name: "shortest phone in dev's switch state, half 2", sizes: 'a06dev', parts: '5-8' }
+          - { id: laptopdev-1, name: "laptop in dev's switch state, half 1", sizes: 'laptopdev', parts: '1-4' }
+          - { id: laptopdev-2, name: "laptop in dev's switch state, half 2", sizes: 'laptopdev', parts: '5-8' }
+          - { id: a06bigdev-1, name: "shortest phone at the largest text size, quarter 1", sizes: 'a06bigdev', parts: '1-2' }
+          - { id: a06bigdev-2, name: "shortest phone at the largest text size, quarter 2", sizes: 'a06bigdev', parts: '3-4' }
+          - { id: a06bigdev-3, name: "shortest phone at the largest text size, quarter 3", sizes: 'a06bigdev', parts: '5-6' }
+          - { id: a06bigdev-4, name: "shortest phone at the largest text size, quarter 4", sizes: 'a06bigdev', parts: '7-8' }
+          - { id: desktop, name: 'desktop', sizes: 'desktop', parts: '1-2' }
+          - { id: laptop, name: 'laptop', sizes: 'laptop', parts: '1-2' }
+          - { id: phone, name: 'phone', sizes: 'phone', parts: '1-2' }
+          - { id: phonecomfort-1, name: 'phone at the largest text size, half 1', sizes: 'phonecomfort', parts: '1-2' }
+          - { id: phonecomfort-2, name: 'phone at the largest text size, half 2', sizes: 'phonecomfort', parts: '3-4' }
+          - { id: ipadmini, name: 'iPad mini', sizes: 'ipadmini', parts: '1-2' }
+          - { id: ipad43, name: 'iPad', sizes: 'ipad43', parts: '1-2' }
+          - { id: ipadpro, name: 'iPad Pro', sizes: 'ipadpro', parts: '1-2' }
+          - { id: tab1610, name: 'Android tablet', sizes: 'tab1610', parts: '1-2' }
+          - { id: fire7, name: 'Fire tablet', sizes: 'fire7', parts: '1-2' }
+          - { id: smallphone, name: 'small phone', sizes: 'smallphone', parts: '1-2' }
+          - { id: notchphone, name: 'phone with a notch', sizes: 'notchphone', parts: '1-2' }
+          - { id: console, name: 'console on a TV', sizes: 'console', parts: '1-2' }
+          # sizes-end
+    defaults:
+      run:
+        working-directory: ${{ env.GAME_DIR }}/tools/cloudcheck
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ env.GAME_DIR }}/tools/cloudcheck/package-lock.json
+
+      - run: npm ci
+
+      - name: UI gate
+        run: node uigate.mjs --sizes "${{ matrix.machine.sizes }}" --parts "${{ matrix.machine.parts }}" --out "$RUNNER_TEMP/uigate-${{ matrix.machine.id }}"
+
+      - name: Keep the UI gate pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uigate-report-${{ matrix.machine.id }}
+          path: ${{ runner.temp }}/uigate-${{ matrix.machine.id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          overwrite: true # a re-run of this job uploads under the same name
+
+  tests:
+    # Required too (docs/setup-guide.md step 9). Never rename it without changing the ruleset with it.
+    #
+    # It adds up the jobs above. `if: always()` is what makes it safe: without it GitHub would mark this job skipped
+    # when a job it needs failed or was cancelled, and a skipped required check counts as passed. So it always runs,
+    # and it fails unless every part passed (or `plan` found that these exact files passed before).
+    name: Unit tests, strict types, UI gate
+    needs: [plan, quick, motion, ui]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        id: parts
+        env:
+          PLAN: ${{ needs.plan.result }}
+          SKIP: ${{ needs.plan.outputs.skip }}
+          HASH: ${{ needs.plan.outputs.hash }}
+          FULL: ${{ needs.plan.outputs.full }}
+          QUICK: ${{ needs.quick.result }}
+          MOTION: ${{ needs.motion.result }}
+          UI: ${{ needs.ui.result }}
+        run: |
+          # parts-begin (tools/check-parts-test.sh runs these lines with every mix of results)
+          echo "plan: $PLAN (already passed: ${SKIP:-no answer}, full set: ${FULL:-no answer}), types, unit tests and two line checks: $QUICK, third line check: $MOTION, UI gate: $UI"
+          if [ "$PLAN" = success ] && [ "$SKIP" = true ] && [ "$QUICK" = skipped ] && [ "$MOTION" = skipped ] && [ "$UI" = skipped ]; then
+            echo "Green: the files the tests read (hash $HASH) already passed this set in an earlier run."
+            [ "$FULL" = true ] && echo "full=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$PLAN" = success ] && [ "$SKIP" = false ] && [ "$FULL" = true ] && [ -n "$HASH" ] && [ "$QUICK" = success ] && [ "$MOTION" = success ] && [ "$UI" = success ]; then
+            echo "Green: every part of the full set ran and passed."
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$PLAN" = success ] && [ "$SKIP" = false ] && [ "$FULL" = false ] && [ -n "$HASH" ] && [ "$QUICK" = success ] && [ "$MOTION" = skipped ] && [ "$UI" = skipped ]; then
+            echo "Green: the quick set ran and passed (the line checks and the UI gate run nightly and before live)."
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::error::Not every part of the tests passed (plan $PLAN, types, unit tests and two line checks $QUICK, third line check $MOTION, UI gate $UI). Open the job that failed above."
+          exit 1
+          # parts-end
+
+      # Last: only reached when every part passed in this run.
+      - name: Remember that these files passed the tests
+        if: steps.parts.outputs.ran == 'true'
+        run: mkdir -p .check-passed && echo "${{ needs.plan.outputs.hash }}" > .check-passed/tests
+
+      - name: Keep that in the Actions cache
+        if: steps.parts.outputs.ran == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .check-passed
+          key: check-passed-tests-${{ needs.plan.outputs.full == 'true' && 'full' || 'quick' }}-v3-${{ needs.plan.outputs.hash }}
+
+      # A full pass, run or found, is what a live publish needs (publish.yml looks for this artifact by commit).
+      - name: Remember a full pass of this commit for live
+        if: steps.parts.outputs.full == 'true'
+        run: mkdir -p .full-pass && echo "${{ needs.plan.outputs.sha }}" > .full-pass/sha
+      - name: Keep it as a run artifact
+        if: steps.parts.outputs.full == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-check-passed-${{ needs.plan.outputs.sha }}
+          path: .full-pass
+          # upload-artifact v4 skips dot folders unless told, which left no artifact and blocked every live publish (issue 2252).
+          include-hidden-files: true
+          retention-days: 30
+          overwrite: true
+      # The same pass under the hash of the files the checks read (issue 4248). A later commit of main that changes
+      # only documents (docs/, library/, .claude/, root *.md: the game build holds none of them) has the same hash,
+      # so publish.yml takes this pass for it and a live push need not wait for a second full run of the same files.
+      - name: Keep it under the hash of the checked files too
+        if: steps.parts.outputs.full == 'true' && needs.plan.outputs.hash != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-check-passed-inputs-${{ needs.plan.outputs.hash }}
+          path: .full-pass
+          include-hidden-files: true
+          retention-days: 30
+          overwrite: true
+
+      # A full run that went red (not one that was cancelled) leaves a note under the same hash. The full check watch
+      # (.github/scripts/full-watch.sh) counts them: after two reds on the same files it starts no third run, and
+      # tools/full-pass.sh shows the red run to whoever plans a live push.
+      - name: Note a red full run of these files
+        if: failure() && needs.plan.outputs.full == 'true' && needs.plan.outputs.hash != '' && !contains(needs.*.result, 'cancelled')
+        run: mkdir -p .full-fail && echo "${{ needs.plan.outputs.sha }} run ${{ github.run_id }}" > .full-fail/run
+      - name: Keep that note as a run artifact
+        if: failure() && needs.plan.outputs.full == 'true' && needs.plan.outputs.hash != '' && !contains(needs.*.result, 'cancelled')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-check-failed-inputs-${{ needs.plan.outputs.hash }}
+          path: .full-fail
+          include-hidden-files: true
+          retention-days: 7
+          overwrite: true
+
+  # The nightly full set runs on main after the merges of the day, so a red one is news nobody watches for: it files
+  # one issue (or comments on the open one) for the review-qa area to take. Never on a pull request.
+  nightly-issue:
+    name: File an issue when the nightly full set fails
+    needs: [tests]
+    if: always() && github.event_name == 'schedule' && needs.tests.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly full check failed on main"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=qa&per_page=100" --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          body="The nightly full check set (UI gate on every size, line checks, map check) failed on main ${GITHUB_SHA:0:7}: $RUN_URL. Open the red job, fix it in a small PR. A live publish waits for a full pass."
+          if [ -n "$open" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="$body" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" -f 'labels[]=qa' >/dev/null
+          fi

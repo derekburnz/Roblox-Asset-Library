@@ -1,0 +1,952 @@
+{
+ "className": "Model",
+ "attributes": {
+  "Rojo_Target_PrimaryPart": "CleanACat_Outfit_BowTie/0",
+  "PartBuilt": true,
+  "Outfit": true,
+  "OutfitId": "BowTie",
+  "Wear": "Neck"
+ },
+ "children": [
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.1785,
+       -0.3556,
+       -0.0563
+      ],
+      "orientation": [
+       [
+        0.9703,
+        0.2419,
+        0.0
+       ],
+       [
+        -0.2389,
+        0.9583,
+        -0.1564
+       ],
+       [
+        -0.0378,
+        0.1518,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.323,
+     0.2519,
+     0.1776
+    ],
+    "Color": [
+     1.0,
+     0.702,
+     0.7804
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "PivotOffset": {
+     "CFrame": {
+      "position": [
+       0.0861,
+       0.3925,
+       0.0
+      ],
+      "orientation": [
+       [
+        0.9703,
+        -0.2389,
+        -0.0378
+       ],
+       [
+        0.2419,
+        0.9583,
+        0.1518
+       ],
+       [
+        0.0,
+        -0.1564,
+        0.9877
+       ]
+      ]
+     }
+    }
+   },
+   "attributes": {
+    "Rojo_Id": "CleanACat_Outfit_BowTie/0"
+   },
+   "children": [
+    {
+     "name": "Mesh",
+     "className": "SpecialMesh",
+     "properties": {
+      "MeshType": "Sphere"
+     }
+    },
+    {
+     "name": "OutfitSlot",
+     "className": "Attachment",
+     "properties": {
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0.0861,
+         0.3925,
+         0.0
+        ],
+        "orientation": [
+         [
+          0.9703,
+          -0.2389,
+          -0.0378
+         ],
+         [
+          0.2419,
+          0.9583,
+          0.1518
+         ],
+         [
+          0.0,
+          -0.1564,
+          0.9877
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2946,
+       0.078,
+       0.0123
+      ],
+      "orientation": [
+       [
+        0.9659,
+        0.0,
+        0.2588
+       ],
+       [
+        -0.2556,
+        0.1564,
+        0.954
+       ],
+       [
+        -0.0405,
+        -0.9877,
+        0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2157,
+       0.213,
+       0.0337
+      ],
+      "orientation": [
+       [
+        0.7071,
+        0.0,
+        0.7071
+       ],
+       [
+        -0.6984,
+        0.1564,
+        0.6984
+       ],
+       [
+        -0.1106,
+        -0.9877,
+        0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0789,
+       0.291,
+       0.0461
+      ],
+      "orientation": [
+       [
+        0.2588,
+        0.0,
+        0.9659
+       ],
+       [
+        -0.954,
+        0.1564,
+        0.2556
+       ],
+       [
+        -0.1511,
+        -0.9877,
+        0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0789,
+       0.291,
+       0.0461
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.0,
+        0.9659
+       ],
+       [
+        -0.954,
+        0.1564,
+        -0.2556
+       ],
+       [
+        -0.1511,
+        -0.9877,
+        -0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2157,
+       0.213,
+       0.0337
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        0.0,
+        0.7071
+       ],
+       [
+        -0.6984,
+        0.1564,
+        -0.6984
+       ],
+       [
+        -0.1106,
+        -0.9877,
+        -0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2946,
+       0.078,
+       0.0123
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        0.0,
+        0.2588
+       ],
+       [
+        -0.2556,
+        0.1564,
+        -0.954
+       ],
+       [
+        -0.0405,
+        -0.9877,
+        -0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2946,
+       -0.078,
+       -0.0123
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        0.0,
+        -0.2588
+       ],
+       [
+        0.2556,
+        0.1564,
+        -0.954
+       ],
+       [
+        0.0405,
+        -0.9877,
+        -0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2157,
+       -0.213,
+       -0.0337
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        0.0,
+        -0.7071
+       ],
+       [
+        0.6984,
+        0.1564,
+        -0.6984
+       ],
+       [
+        0.1106,
+        -0.9877,
+        -0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0789,
+       -0.2897,
+       -0.0546
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.0,
+        -0.9659
+       ],
+       [
+        0.954,
+        0.1564,
+        -0.2556
+       ],
+       [
+        0.1511,
+        -0.9877,
+        -0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.1872,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0789,
+       -0.2897,
+       -0.0546
+      ],
+      "orientation": [
+       [
+        0.2588,
+        0.0,
+        -0.9659
+       ],
+       [
+        0.954,
+        0.1564,
+        0.2556
+       ],
+       [
+        0.1511,
+        -0.9877,
+        0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.1872,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2157,
+       -0.213,
+       -0.0337
+      ],
+      "orientation": [
+       [
+        0.7071,
+        0.0,
+        -0.7071
+       ],
+       [
+        0.6984,
+        0.1564,
+        0.6984
+       ],
+       [
+        0.1106,
+        -0.9877,
+        0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2946,
+       -0.078,
+       -0.0123
+      ],
+      "orientation": [
+       [
+        0.9659,
+        0.0,
+        -0.2588
+       ],
+       [
+        0.2556,
+        0.1564,
+        0.954
+       ],
+       [
+        0.0405,
+        -0.9877,
+        0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.902,
+     0.8118
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.085,
+       -0.5036,
+       -0.0453
+      ],
+      "orientation": [
+       [
+        0.9511,
+        0.0,
+        0.309
+       ],
+       [
+        0.0483,
+        0.9877,
+        -0.1488
+       ],
+       [
+        -0.3052,
+        0.1564,
+        0.9393
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.0765,
+     0.187,
+     0.0425
+    ],
+    "Color": [
+     1.0,
+     0.702,
+     0.7804
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.1785,
+       -0.3556,
+       -0.0563
+      ],
+      "orientation": [
+       [
+        0.9703,
+        -0.2419,
+        0.0
+       ],
+       [
+        0.2389,
+        0.9583,
+        -0.1564
+       ],
+       [
+        0.0378,
+        0.1518,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.323,
+     0.2519,
+     0.1776
+    ],
+    "Color": [
+     1.0,
+     0.702,
+     0.7804
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   },
+   "children": [
+    {
+     "name": "Mesh",
+     "className": "SpecialMesh",
+     "properties": {
+      "MeshType": "Sphere"
+     }
+    }
+   ]
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.085,
+       -0.5036,
+       -0.0453
+      ],
+      "orientation": [
+       [
+        0.9511,
+        0.0,
+        -0.309
+       ],
+       [
+        -0.0483,
+        0.9877,
+        -0.1488
+       ],
+       [
+        0.3052,
+        0.1564,
+        0.9393
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.0765,
+     0.187,
+     0.0425
+    ],
+    "Color": [
+     1.0,
+     0.702,
+     0.7804
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_BowTie",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.3542,
+       -0.0647
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.9877,
+        -0.1564
+       ],
+       [
+        0.0,
+        0.1564,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.119,
+     0.1275,
+     0.1275
+    ],
+    "Color": [
+     1.0,
+     0.9647,
+     0.9255
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  }
+ ],
+ "properties": {
+  "WorldPivotData": {
+   "OptionalCFrame": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "orientation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ }
+}

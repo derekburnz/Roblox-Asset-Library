@@ -1,0 +1,37 @@
+# Every clone checks text files out with Unix line endings, Windows included. StyLua and the check gate
+# compare files byte for byte, and Windows-style endings made `stylua --check` fail on every file.
+* text=auto eol=lf
+
+# Binary files are never touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.fbx binary
+*.blend binary
+*.rbxm binary
+*.rbxl binary
+*.glb binary
+*.mp4 binary
+
+# Since issue 2246 a new switch is a file of its own (src/shared/LiveFlagSwitches/<key>.luau) and its go-live line too
+# (docs/growth/go-live/<key>.md), because GitHub's merge ignores "union" and armed pull requests kept re-breaking.
+# The rules below stay for local merges of the closed lists and the hold file.
+# The switch lists. Every feature pull request adds its own line to the same two lists in LiveFlags.luau (and some a
+# line to dev-switch-hold.txt), so two open pull requests conflicted there each time one of them merged, and the second
+# had to merge main by hand, run the pre-push check again and push. "union" keeps both sides' lines instead of
+# stopping: `git merge` does it, so prepush.sh's merge step and newbranch.sh no longer stop on these two files.
+# It only ever adds lines. A line that both sides changed is kept twice, and the checks catch that: Selene refuses a
+# key set twice in a table, and tests/specs/LiveFlags.spec.luau refuses a switch listed twice in KEYS.
+games/clean-a-cat/src/shared/LiveFlags.luau merge=union
+games/clean-a-cat/tools/opencloud/dev-switch-hold.txt merge=union
+
+# Since issue 2246 new go-live lines, code map lines and UI gate scenes are files of their own too
+# (docs/growth/go-live/, library/_shared/code-map/, tools/cloudcheck/uigate-scenes/).
+# The go-live checklist and the code map: each PR appends one line at the end of its list, so two PRs that
+# both append used to conflict at the same spot. "union" keeps both lines. Keep one line per entry so a union
+# merge cannot split a table row. GitHub web merges ignore this: merge main into the branch locally instead.
+docs/growth/go-live-checklist.md merge=union
+library/_shared/code-map.md merge=union

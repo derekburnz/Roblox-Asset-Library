@@ -1,10 +1,23 @@
 # Roblox Asset Library
 
-Reusable assets, code and lessons packed up from **Catch a Cat Cafe** (Nov 22 2026, topped up Nov 30) for the next Roblox game. The game repo is `derekburnz/Cat-Cafe`; the agent setup and workflows starter is `derekburnz/Roblox-Game-Template`, so this library holds what that template does not.
+Reusable assets, code and lessons from Derek's Roblox games, kept for the next one. The agent setup and workflows starter is `derekburnz/Roblox-Game-Template`, so this library holds what that template does not.
+
+## What is here
+
+| Where | What |
+|---|---|
+| The top-level folders (table below) | Pack 1, **Catch a Cat Cafe**: packed Nov 22 2026, topped up Nov 30. Game repo `derekburnz/Cat-Cafe` |
+| [clean-a-cat/](clean-a-cat/README.md) | Pack 2, **Clean a Cat**: packed Dec 31 2026. Game repo `derekburnz/Clean-a-Cat`. It uses the same folder names inside, and has a picture sheet and a Studio file of every model family |
+| [vault/](vault/README.md) | Derek's preferences by area and the mistakes that kept coming back, each with its check. Plain linked Markdown that opens in Obsidian. To start a new game with it: [vault/carry-over.md](vault/carry-over.md) |
+
+Which pack to take from:
+- Pack 2 is the newer one and was built on pack 1. Where both have the same kind of thing (UI kit, saves, remotes, live switches, cloud checks, workflows, model generators, audio synth), start with pack 2's.
+- Pack 1 alone has the big outdoor maps, the wall and floor styles, the filler props, the render tools and the cat animations with a preview video of each.
+- Pack 2 alone has the wash and spa models, dirty cats, crate pets, the store page video with its tools and the vault.
 
 Tags used below: **Generic** works in any game as is, **Reskin** needs new names or colours, **Cat Cafe** is kept as reference.
 
-## Folders
+## Pack 1 folders (Catch a Cat Cafe)
 
 | Folder | What is in it | Tag |
 |---|---|---|
@@ -38,7 +51,7 @@ Tags used below: **Generic** works in any game as is, **Reskin** needs new names
 - GLB copies were left out; `build_all.py` rebuilds them.
 
 ## Ids and secrets
-No secrets are in this repo. The universe, place and group ids were taken out: workflows read `vars.ROBLOX_UNIVERSE_ID`, `vars.ROBLOX_PLACE_ID` and `vars.ROBLOX_GROUP_ID`, shell scripts stop unless the id is set, and docs say `<UNIVERSE_ID>`, `<PLACE_ID>` or `<GROUP_ID>`. Uploaded Roblox asset ids (icons, sounds) belong to the old group and will not load in a new game until re uploaded.
+No secrets are in this repo. The universe, place and group ids were taken out: workflows read `vars.ROBLOX_UNIVERSE_ID`, `vars.ROBLOX_PLACE_ID` and `vars.ROBLOX_GROUP_ID`, shell scripts stop unless the id is set, and docs say `<UNIVERSE_ID>`, `<PLACE_ID>` or `<GROUP_ID>`. Uploaded Roblox asset ids (icons, sounds) belong to the old group and will not load in a new game until re uploaded. Pack 2 follows the same rule with its own placeholders, listed in [clean-a-cat/README.md](clean-a-cat/README.md#ids-and-secrets).
 
 ## To start a new game from this
 1. Set up the game repo from `Roblox-Game-Template`.

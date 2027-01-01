@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""Names the script errors players meet on a game: which script and line, what kind, how often in words (issue 4540).
+
+Read only, with the key and the Analytics Query API of health.py. The Actions log of this repo is public and an error's text
+can hold a player's name, so no text from Roblox is ever printed. A line is put together only from: the path of a file that is
+in this checkout, a line number, a kind from KINDS, a place version (v120) and our own words. "New" is an error first seen
+in VERSION or later. An older one says "on v120 or newer too" when VERSION or a newer one still sends it. A line number is
+the one in the build that sent it, not in main.
+
+Needs UNIVERSE_ID, PLACE_ID and ROBLOX_ANALYTICS_KEY (scope universe.analytics:read). DAYS: how many days back (1 to 27).
+VERSION: new since this place version (empty: the newest one an error came from, so give it after a push: a build with no
+errors yet is not seen). `--selftest` runs without a key or the network.
+Docs: create.roblox.com/docs/cloud/guides/error-reporting
+"""
+
+import html
+import os
+import re
+import sys
+import time
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves this folder out
+from health import Api, ApiError, by_key, send, stamp  # noqa: E402
+
+DETAILS = "https://apis.roblox.com/universe-performance-raqi/v1/events/logging/universe/"
+SRC = Path(__file__).resolve().parents[2] / "src"
+BATCH = 50  # errors asked for at once
+MOST = 1000  # errors looked up in one read, the most frequent first (Roblox takes 60 requests a minute)
+SHOWN = 40  # lines in each list
+SOME, MANY = 2, 50  # times it happened: once, some, many
+
+# Where the game's scripts run (default.project.json) and the folder each comes from. A client script runs in a copy
+# under the player, "Players.<name>.PlayerScripts.Client", so the match starts after the name.
+ROOTS = {"ServerScriptService.Server": "server", "ReplicatedStorage.Shared": "shared", "PlayerScripts.Client": "client"}
+PLACE = rf"(?P<root>{'|'.join(map(re.escape, ROOTS))})(?P<rest>(?:\.[\w ]+)*)"
+IN_MESSAGE = re.compile(rf"\A(?:[^\n:]*\.)?{PLACE}:(?P<line>[0-9]{{1,5}})(?![0-9])")
+# A listener that calls itself too deep has no stack trace: the text ends "function on line 1763 in Players.<name>.PlayerScripts.Client.UI.Window"
+IN_LISTENER = re.compile(rf"function on line (?P<line>[0-9]{{1,5}}) in (?:[^\n:]*\.)?{PLACE}(?![\w.])", re.I)
+IN_TRACE = re.compile(rf"(?:Starter)?{PLACE}(?:', Line |, line |:)(?P<line>[0-9]{{1,5}})(?![0-9])", re.I)
+
+# (what the log says, what the error's text holds). The first that fits.
+KINDS = [
+    ("not enough memory", r"not enough memory|out of memory"),
+    ("ran over the time limit", r"exhausted allowed execution time|script timeout"),
+    ("attempt to index nil", r"attempt to index nil"),
+    ("a value of the wrong type", r"attempt to (?:index|call|perform|compare|concatenate|iterate|get length|modify)"),
+    ("something that is not there", r"is not a valid member of"),
+    ("waits for something that never comes", r"infinite yield possible"),
+    ("asset refused", r"not authorized to access asset|failed to load|asset.*(?:denied|permission|not approved)"),
+    ("parent is locked", r"parent property of .* is locked"),
+    ("save store", r"data ?store|memory ?store|profile ?store"),
+    ("remote not listened to", r"invocation queue exhausted"),
+    ("called itself too deep", r"stack overflow|re-entrancy"),
+    ("bad argument", r"invalid argument|unable to (?:cast|assign)|argument #?[0-9]* ?missing|missing argument|expected, got"),
+    ("web request", r"\bhttp\b|connectfail|timed ?out"),
+    ("ran over the time limit", r"\btimeout\b"),  # a script's own, once a web request is ruled out
+]
+OTHER = "other"
+# An error of no known kind says which of these words its text holds, and nothing else of it (as REASONS in health.py).
+WORDS = (
+    "event depth thread memory queue limit exhausted deferred yield execution terminated destroyed locked parent property "
+    "capability permission asset sound animation mesh image texture font decal load fetch network remote replication "
+    "player teleport group badge product purchase receipt profile session key budget throttled missing assets "
+    "expected nil number string table cframe vector3 infinite nan deprecated children humanoid animator tween camera "
+    "prompt text filter message signal connection callback failed cannot invalid already require module "
+    "streaming actor package plugin core command frame gui sync shared wait child"
+).split()
+# (issue 4953) What a script waits for is named only when it is a word in quotes in our own code, a file of ours or one that
+# Roblox's own scripts wait for. The path before it is never printed: it can hold a player's name.
+NEVER_COMES = "waits for something that never comes"
+WAITED = re.compile(r"infinite yield possible(.*?)WaitFor\w+\W+(\w+)", re.I | re.S)
+ROBLOX_NAMES = (
+    "Humanoid HumanoidRootPart Head Torso UpperTorso LowerTorso Animator Animate PlayerModule PlayerScripts PlayerGui Backpack "
+    "Character CameraModule ControlModule RbxCharacterSounds BubbleChat Chat leaderstats DefaultChatSystemChatEvents Health"
+).split()
+NOT_IN_CODE = "one not in our code"
+# Then where it is waited for says whose it is: a word of this list, the last one in the path. CoreGui is Roblox's own.
+UNDER = "CoreGui CorePackages RobloxGui PlayerGui PlayerScripts PlayerModule Backpack Workspace ReplicatedStorage ReplicatedFirst Players".split()
+UNNAMED = tuple(f"{NOT_IN_CODE} under {place}" for place in [*UNDER, "somewhere else"])
+NOT_OURS = "no script of ours named"
+GONE = "a script of ours that is not in this checkout"
+
+
+def scripts(src):
+    """{"server.Services.SaveService": its path from the src folder's parent} for every script on disk."""
+    found = {}
+    for path in sorted(src.rglob("*.luau")):
+        parts = list(path.relative_to(src).parts)
+        parts[-1] = re.sub(r"(\.server|\.client)?\.luau$", "", parts[-1])
+        if parts[-1] == "init":
+            parts.pop()
+        found[".".join(parts)] = path.relative_to(src.parent).as_posix()
+    return found
+
+
+def waited_names(src):
+    """Every word in quotes in our own scripts (some wait for a name from a list), every file's name, and Roblox's own."""
+    quoted = re.compile(r"""["']([A-Za-z][A-Za-z0-9_]{1,39})["']""")
+    paths = list(src.rglob("*.luau"))
+    words = {name for path in paths for name in quoted.findall(path.read_text(encoding="utf-8"))}
+    return words | {path.name.split(".")[0] for path in paths} | set(ROBLOX_NAMES)
+
+
+WAITED_NAMES = waited_names(SRC)
+
+
+def kind_of(text):
+    return next((kind for kind, pattern in KINDS if re.search(pattern, text, re.I)), OTHER)
+
+
+def in_words(text):
+    """The words of ours a text holds, " (event, depth)", or nothing."""
+    words = [word for word in WORDS if re.search(rf"\b{word}\b", text, re.I)][:6]
+    return f" ({', '.join(words)})" if words else ""
+
+
+def said(text):
+    """The kind, and for "other" the words of ours the text holds: "other (event, depth)"."""
+    kind = kind_of(text)
+    if kind == NEVER_COMES:
+        waits = WAITED.search(html.unescape(text))
+        if not waits:
+            return kind + in_words(re.sub(r"infinite yield", "", text, flags=re.I))
+        if waits[2] in WAITED_NAMES:
+            return f"{kind} ({waits[2]})"
+        places = [place for place in re.findall(r"\w+", waits[1]) if place in UNDER]
+        return f"{kind} ({NOT_IN_CODE} under {places[-1] if places else 'somewhere else'})"
+    return kind + (in_words(text) if kind == OTHER else "")
+
+
+def where(message, trace, files):
+    """"src/server/Main.server.luau:42", from the error's own start or else the first of our scripts in its stack trace.
+
+    With neither, the file alone when the text starts with its name, as our own warnings do ("DataService: ...")."""
+    at = IN_MESSAGE.search(message) or IN_LISTENER.search(message)
+    frames = ([at] if at else []) + list(IN_TRACE.finditer(trace))
+    roots = {root.lower(): folder for root, folder in ROOTS.items()}
+    for frame in frames:
+        path = files.get(roots[frame["root"].lower()] + frame["rest"])
+        if path:
+            return f"{path}:{int(frame['line'])}"
+    if frames:
+        return GONE
+    named = re.match(r"\[?([A-Z][A-Za-z]+)\]?:? ", message)
+    paths = {path for path in files.values() if named and Path(path).name.split(".")[0] == named[1]}
+    return paths.pop() if len(paths) == 1 else NOT_OURS
+
+
+def often(count):
+    return "many times" if count >= MANY else "some times" if count >= SOME else "once"
+
+
+def versions_seen(api, place, start, end):
+    """The place versions an error came from. (Roblox does not give this game its players by version yet.)"""
+    here = [{"dimension": "Place", "values": [place], "operation": "In"}]
+    body = {"metric": "ErrorCount", "granularity": "None", "breakdown": ["PlaceVersion"], "filter": here}
+    found = by_key(api.ask({**body, "startTime": stamp(start), "endTime": stamp(end)}))
+    return sorted(int(key) for key, (_, total) in found.items() if key.isdigit() and total > 0)
+
+
+def by_hash(api, start, end, place=None, versions=None):
+    """How often each error came, on these versions of a place only when given. (Roblox takes no version without its place.)"""
+    body = {"metric": "ErrorCount", "granularity": "None", "breakdown": ["MessageHash"]}
+    if versions:
+        only = {"Place": [place], "PlaceVersion": [str(one) for one in versions]}
+        body["filter"] = [{"dimension": one, "values": values, "operation": "In"} for one, values in only.items()]
+    seen = by_key(api.ask({**body, "startTime": stamp(start), "endTime": stamp(end)}))
+    return {one: total for one, (_, total) in seen.items() if re.fullmatch(r"-?[0-9]+", one) and total > 0}
+
+
+def details(api, place, hashes, start, end):
+    """Roblox's record of each error, a batch at a time."""
+    found = []
+    for at in range(0, len(hashes), BATCH):
+        asked = [("messageHashIds", one) for one in hashes[at : at + BATCH]]
+        asked += [("placeId", place), ("startTime", stamp(start)), ("endTime", stamp(end))]
+        url = f"{DETAILS}{api.universe}/log-details?{urllib.parse.urlencode(asked)}"
+        found += api.patient("GET", url).get("values") or []
+    return found
+
+
+def read(api, place, now, days, version, files, say):
+    """Says the errors new since a version, then the older ones that still happen."""
+    start = now - timedelta(days=days)
+    versions = versions_seen(api, place, start, now)
+    if not versions and version is None:
+        say("- no error came from any version in these days")
+        return
+    version = version or versions[-1]
+    counts = by_hash(api, start, now)
+    # An older error that a fix should have ended: does it still come from the new version, or only from servers before it?
+    since = [one for one in versions if one >= version]
+    still = by_hash(api, start, now, place, since) if since else {}
+    hashes = sorted(counts, key=lambda one: (-counts[one], one))
+    # One line for each place in the code, kind and side, however many texts it came in
+    new, old, on_new = {}, {}, set()
+    for one in details(api, place, hashes[:MOST], start, now):
+        first = one.get("firstSeenPlaceVersion")
+        message = str(one.get("message") or "")
+        side = {"client": "device", "server": "server"}.get(str(one.get("logSource")).lower(), "unknown side")
+        level = "warning" if str(one.get("logSeverity")).lower() == "warning" else "error"
+        key = (level, side, where(message, str(one.get("stacktrace") or ""), files), said(message))
+        into = new if isinstance(first, int) and first >= version else old
+        into[key] = into.get(key, 0) + counts.get(str(one.get("id")), 1)
+        if str(one.get("id")) in still:
+            on_new.add(key)
+
+    def script(key):
+        return (*key[:2], key[2].split(":")[0], key[3])
+
+    before = {script(key) for key in old}
+
+    def tell(title, errors, note):
+        say(f"### {title}")
+        order = sorted(errors, key=lambda key: (key[0] != "error", -errors[key], key))
+        for key in order[:SHOWN]:
+            level, side, at, kind = key
+            say(f"- {level}, {side}, {at}: {kind}, {often(errors[key])}{note(key)}")
+        if not errors:
+            say("- none")
+        if len(order) > SHOWN:
+            say("- and more that happen less often")
+
+    moved = "; the same script and kind was there before, so maybe only its text or line changed"
+    tell(f"New since v{version}", new, lambda key: moved if script(key) in before else "")
+    tell(f"From before v{version}, still seen in these days", old, lambda key: f"; on v{version} or newer too" if key in on_new else "")
+    if len(hashes) > MOST:
+        say("- the rarest errors were left out of this read")
+
+
+def selftest():
+    """No network: made up answers full of names, texts and values that must not show."""
+    files = scripts(SRC)
+    assert files.get("server.Main") == "src/server/Main.server.luau", "the src folder is not in this checkout"
+    assert files.get("client.UI") == "src/client/UI/init.luau", files.get("client.UI")
+    config = "ReplicatedStorage.Shared.LiveFlags"
+    assert files.get("shared.LiveFlags") == "src/shared/LiveFlags.luau"
+    now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+    name = "Kitty_Fan90210"
+    client = f"Players.{name}.PlayerScripts.Client"
+
+    # (times, first seen in, side, level, text, stack trace)
+    usual = [
+        (7319, 120, "Client", "Error", f"{client}.Main:512: attempt to index nil with '{name}'", ""),
+        (1, 121, "Server", "Error", f"ServerScriptService.Server.Main:88: {name} has 90210 coins", ""),
+        (13, 120, "Server", "Error", f"Script timeout: exhausted allowed execution time {name}",
+         f"Script 'ReplicatedStorage.Packages.Thing', Line 4\nScript '{config}', Line 77\nScript 'ServerScriptService.Server.Main', Line 9"),
+        (3, 119, "Client", "Warning", f"Infinite yield possible on 'Players.{name}.PlayerScripts.Client:WaitForChild(\"90210\")'", ""),
+        (4, 119, "Client", "Warning", "Infinite yield possible on 'ReplicatedStorage.Shared:WaitForChild(\"LiveFlags\")'", ""),
+        (4, 119, "Client", "Warning", f"Infinite yield possible on 'Workspace.{name}:WaitForChild(\"HumanoidRootPart\")'", ""),
+        (3, 119, "Client", "Warning", f"Infinite yield possible on remote of {name}", ""),
+        (3, 119, "Client", "Warning", f"Infinite yield possible on 'Players:WaitForChild(\"{name}\")'", ""),
+        (61, 118, "Client", "Error", f"{client}.Main:498: attempt to index nil with 'x90210'", ""),
+        (5, 120, "Client", "Error", f"Failed to load sound rbxassetid://90210 for {name}", f"Script '{client}.UI', Line 31"),
+        (2, 120, "Server", "Error", f"ServerScriptService.Server.{name}:90210: {name}", ""),
+        (4, 120, name, name, f"{name} said ServerScriptService.Server.Main:90210", f"{name} 90210"),
+        (2, 120, "Server", "Warning", f"[DataService] {name}: Event depth 90210", ""),
+        (2, 120, "Server", "Warning", f"{name}: hello", ""),
+        (6, 120, "Client", "Error",
+         f"Maximum event re-entrancy depth exceeded for Object.AbsoluteSizeChanged in the function on line 1763 in {client}.UI.Window", ""),
+    ]  # fmt: skip
+
+    def world(table=usual, fail=None, sent=True, busy=0):
+        left = [busy]
+
+        def call(_method, url, _key, asked=None):
+            if fail:
+                raise ApiError(fail)
+            if asked is None:
+                if left[0]:
+                    left[0] -= 1
+                    raise ApiError("HTTP 429")
+                query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                assert query["placeId"] == ["5"] and len(query["messageHashIds"]) <= BATCH, query
+                rows = [(at, table[int(at)]) for at in query["messageHashIds"]]
+                return {
+                    "values": [
+                        {"id": at, "firstSeenPlaceVersion": first, "logSource": side, "logSeverity": level,
+                         "message": text, "stacktrace": trace, "os": name, "platform": name}
+                        for at, (_, first, side, level, text, trace) in rows
+                    ]
+                }  # fmt: skip
+            assert asked["metric"] == "ErrorCount"
+            if asked["breakdown"] == ["MessageHash"]:
+                values = {str(at): row[0] for at, row in enumerate(table)}
+                if asked.get("filter"):  # only the older error on line 498 still comes from the new version
+                    assert [one["values"] for one in asked["filter"]] == [["5"], ["120"]], asked
+                    values = {str(at): 1 for at, row in enumerate(table) if "Main:498" in row[4]}
+            else:
+                assert asked["filter"][0]["values"] == ["5"]
+                values = {"119": 3, "120": 4177, "121": 0} if sent else {}
+            series = [
+                {"breakdowns": [{"value": key, "displayValue": name}], "dataPoints": [{"value": value}]}
+                for key, value in values.items()
+            ]
+            return {"done": True, "response": {"values": series}}
+
+        return Api("1", "KEY-91357", call, lambda _: None)
+
+    def lines(version=None, **kind):
+        out = []
+        read(world(**kind), "5", now, 3, version, files, out.append)
+        text = "\n".join(out)
+        leak = leaks(text, files)
+        assert not leak, (leak, text)
+        return text
+
+    text = lines(busy=2)
+    new, old = text.split("### From before v120")
+    assert "- error, device, src/client/Main.client.luau:512: attempt to index nil, many times; the same script" in new, text
+    assert "- error, server, src/server/Main.server.luau:88: other, once\n" in new, text
+    assert "- error, server, src/shared/LiveFlags.luau:77: ran over the time limit, some times\n" in new, text
+    assert "- error, device, src/client/UI/init.luau:31: asset refused, some times\n" in new, text
+    assert f"- error, server, {GONE}: other, some times\n" in new, text
+    assert f"- error, unknown side, {NOT_OURS}: other, some times\n" in new, text
+    assert f"- warning, device, {NOT_OURS}: {NEVER_COMES} ({NOT_IN_CODE} under Players), some times" in old, text
+    assert f"- warning, device, {NOT_OURS}: {NEVER_COMES} (remote), some times" in old, text
+    assert f"- warning, device, {NOT_OURS}: {NEVER_COMES} (LiveFlags), some times" in old, text
+    assert f"- warning, device, {NOT_OURS}: {NEVER_COMES} (HumanoidRootPart), some times" in old, text
+    assert "- error, device, src/client/UI/Window.luau:1763: called itself too deep, some times" in new, text
+    assert "- warning, server, src/server/Services/DataService.luau: other (event, depth), some times" in new, text
+    assert "Main.client.luau:498: attempt to index nil, many times; on v120 or newer too" in old and text.count("newer too") == 1, text
+    assert "Main.client.luau:498" in old and "Main.client.luau:498" not in new, text
+    assert "New since v121\n- error, server, src/server/Main.server.luau:88" in lines(121), "a version by hand"
+    assert lines(table=[]).count("- none") == 2
+    assert "no error came" in lines(sent=False)
+    crowd = [(9, 120, "Server", "Error", f"ServerScriptService.Server.Main:{at}: {name}", "") for at in range(1, 1102)]
+    text = lines(table=crowd)
+    assert text.count("Main.server.luau") == SHOWN and "and more" in text and "rarest" in text, text
+    try:
+        lines(fail="HTTP 403")
+        raise AssertionError("a refusal must stop the read")
+    except ApiError:
+        pass
+    # the leak check itself: a name, a text or a number put in a line is caught
+    for bad in (f"- error, server, {name}: other, once", "- error, server, src/server/Main.server.luau:8: other, 7319 times",
+                "- error, server, src/server/Nope.luau:8: other, once", "- attempt to index nil with x",
+                "- error, server, src/server/Main.server.luau:8: other (event, kitty), once",
+                f"- warning, device, {NOT_OURS}: {NEVER_COMES} (Kitty), once"):  # fmt: skip
+        assert leaks(bad, files), bad
+    print("errors self test passed: only our script paths, lines, kinds and versions, in usual, busy, empty and refused answers.")
+
+
+def leaks(text, files):
+    """The lines that hold anything but our own words, a file of ours with a line number, a kind and a version."""
+    kinds = "|".join(re.escape(kind) for kind in [kind for kind, _ in KINDS] + [OTHER])
+    line = re.compile(
+        rf"- (?:error|warning), (?:device|server|unknown side), (?P<at>{re.escape(NOT_OURS)}|{re.escape(GONE)}|(?P<path>[^:]+?)(?::[0-9]{{1,5}})?): "
+        rf"(?:{kinds}|(?:{OTHER}|{NEVER_COMES}) \((?P<inside>[A-Za-z0-9_, ]+)\)), (?:once|some times|many times)(?:; the same script and kind was there before, so maybe only its text or line changed|; on v[0-9]+ or newer too)?"
+    )
+    plain = re.compile(
+        r"### New since v[0-9]+|### From before v[0-9]+, still seen in these days|- none|- and more that happen less often"
+        r"|- the rarest errors were left out of this read"
+        r"|- no error came from any version in these days"
+    )
+    paths = set(files.values())
+    found = []
+    for one in text.split("\n"):
+        fits = line.fullmatch(one)
+        inside = fits and fits["inside"] or WORDS[0]
+        ours = set(inside.split(", ")) <= set(WORDS) or (NEVER_COMES in one and (inside in WAITED_NAMES or inside in UNNAMED))
+        if not plain.fullmatch(one) and not (fits and (fits["path"] is None or fits["path"] in paths) and ours):
+            found.append(one)
+    return found
+
+
+def main():
+    if "--selftest" in sys.argv[1:]:
+        selftest()
+        return
+    universe, place = os.environ.get("UNIVERSE_ID", ""), os.environ.get("PLACE_ID", "")
+    key, days = os.environ.get("ROBLOX_ANALYTICS_KEY", ""), os.environ.get("DAYS") or "3"
+    version = os.environ.get("VERSION", "").strip().removeprefix("v")
+    if not universe.isdigit() or not place.isdigit() or not key:
+        sys.exit("UNIVERSE_ID, PLACE_ID and ROBLOX_ANALYTICS_KEY must be set.")
+    if not days.isdigit() or not 1 <= int(days) <= 27:
+        sys.exit("DAYS is a whole number from 1 to 27.")
+    if version and not re.fullmatch(r"[0-9]{1,6}", version):
+        sys.exit("VERSION is a place version, such as 120.")
+    files = scripts(SRC)
+    if not files:
+        sys.exit("No scripts found: the checkout needs games/clean-a-cat/src.")
+
+    lines = []
+    try:
+        api = Api(universe, key, send, time.sleep)
+        read(api, place, datetime.now(timezone.utc), int(days), int(version or 0), files, lines.append)
+    except ApiError as error:
+        sys.exit(f"The errors could not be read ({error}).")
+    except (KeyError, TypeError, ValueError, AttributeError):
+        sys.exit("The errors could not be read (an answer in a shape this script does not know).")
+    # Checked again on the real answer: this log is public
+    if leaks("\n".join(lines), files):
+        sys.exit("Stopped: a line held something other than our own words. Nothing was printed.")
+    lines.insert(0, f"## Script errors, the last {days} days. A line number is the one in the build that sent it, not in main")
+    print("\n".join(lines))
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as summary:
+            summary.write("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main()

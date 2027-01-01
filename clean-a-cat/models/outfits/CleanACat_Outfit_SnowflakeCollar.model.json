@@ -1,0 +1,1673 @@
+{
+ "className": "Model",
+ "attributes": {
+  "Rojo_Target_PrimaryPart": "CleanACat_Outfit_SnowflakeCollar/0",
+  "PartBuilt": true,
+  "Outfit": true,
+  "OutfitId": "SnowflakeCollar",
+  "Wear": "Neck",
+  "Event": "Christmas"
+ },
+ "children": [
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0789,
+       -0.291,
+       -0.0461
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.0,
+        -0.9659
+       ],
+       [
+        0.954,
+        0.1564,
+        -0.2556
+       ],
+       [
+        0.1511,
+        -0.9877,
+        -0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "PivotOffset": {
+     "CFrame": {
+      "position": [
+       0.305,
+       0.0,
+       0.0
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.954,
+        0.1511
+       ],
+       [
+        0.0,
+        0.1564,
+        -0.9877
+       ],
+       [
+        -0.9659,
+        -0.2556,
+        -0.0405
+       ]
+      ]
+     }
+    }
+   },
+   "attributes": {
+    "Rojo_Id": "CleanACat_Outfit_SnowflakeCollar/0"
+   },
+   "children": [
+    {
+     "name": "OutfitSlot",
+     "className": "Attachment",
+     "properties": {
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0.305,
+         0.0,
+         0.0
+        ],
+        "orientation": [
+         [
+          -0.2588,
+          0.954,
+          0.1511
+         ],
+         [
+          0.0,
+          0.1564,
+          -0.9877
+         ],
+         [
+          -0.9659,
+          -0.2556,
+          -0.0405
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2946,
+       0.078,
+       0.0123
+      ],
+      "orientation": [
+       [
+        0.9659,
+        0.0,
+        0.2588
+       ],
+       [
+        -0.2556,
+        0.1564,
+        0.954
+       ],
+       [
+        -0.0405,
+        -0.9877,
+        0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2157,
+       0.213,
+       0.0337
+      ],
+      "orientation": [
+       [
+        0.7071,
+        0.0,
+        0.7071
+       ],
+       [
+        -0.6984,
+        0.1564,
+        0.6984
+       ],
+       [
+        -0.1106,
+        -0.9877,
+        0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0789,
+       0.291,
+       0.0461
+      ],
+      "orientation": [
+       [
+        0.2588,
+        0.0,
+        0.9659
+       ],
+       [
+        -0.954,
+        0.1564,
+        0.2556
+       ],
+       [
+        -0.1511,
+        -0.9877,
+        0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0789,
+       0.291,
+       0.0461
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.0,
+        0.9659
+       ],
+       [
+        -0.954,
+        0.1564,
+        -0.2556
+       ],
+       [
+        -0.1511,
+        -0.9877,
+        -0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2157,
+       0.213,
+       0.0337
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        0.0,
+        0.7071
+       ],
+       [
+        -0.6984,
+        0.1564,
+        -0.6984
+       ],
+       [
+        -0.1106,
+        -0.9877,
+        -0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2946,
+       0.078,
+       0.0123
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        0.0,
+        0.2588
+       ],
+       [
+        -0.2556,
+        0.1564,
+        -0.954
+       ],
+       [
+        -0.0405,
+        -0.9877,
+        -0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2946,
+       -0.078,
+       -0.0123
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        0.0,
+        -0.2588
+       ],
+       [
+        0.2556,
+        0.1564,
+        -0.954
+       ],
+       [
+        0.0405,
+        -0.9877,
+        -0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2157,
+       -0.213,
+       -0.0337
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        0.0,
+        -0.7071
+       ],
+       [
+        0.6984,
+        0.1564,
+        -0.6984
+       ],
+       [
+        0.1106,
+        -0.9877,
+        -0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0789,
+       -0.291,
+       -0.0461
+      ],
+      "orientation": [
+       [
+        0.2588,
+        0.0,
+        -0.9659
+       ],
+       [
+        0.954,
+        0.1564,
+        0.2556
+       ],
+       [
+        0.1511,
+        -0.9877,
+        0.0405
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2157,
+       -0.213,
+       -0.0337
+      ],
+      "orientation": [
+       [
+        0.7071,
+        0.0,
+        -0.7071
+       ],
+       [
+        0.6984,
+        0.1564,
+        0.6984
+       ],
+       [
+        0.1106,
+        -0.9877,
+        0.1106
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.2946,
+       -0.078,
+       -0.0123
+      ],
+      "orientation": [
+       [
+        0.9659,
+        0.0,
+        -0.2588
+       ],
+       [
+        0.2556,
+        0.1564,
+        0.954
+       ],
+       [
+        0.0405,
+        -0.9877,
+        0.1511
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.07,
+     0.17,
+     0.1901
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.2888,
+       -0.2862
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.9877,
+        -0.1564
+       ],
+       [
+        0.0,
+        0.1564,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.05,
+     0.03,
+     0.335
+    ],
+    "Color": [
+     0.6588,
+     0.8471,
+     0.9412
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       0.0231,
+       -0.4013
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.9877,
+        -0.1564
+       ],
+       [
+        0.0,
+        0.1564,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.035,
+     0.2,
+     0.03
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0283,
+       0.0806,
+       -0.3922
+      ],
+      "orientation": [
+       [
+        0.7071,
+        -0.7071,
+        0.0
+       ],
+       [
+        0.6984,
+        0.6984,
+        -0.1564
+       ],
+       [
+        0.1106,
+        0.1106,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.016
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0283,
+       0.0806,
+       -0.3922
+      ],
+      "orientation": [
+       [
+        0.7071,
+        0.7071,
+        0.0
+       ],
+       [
+        -0.6984,
+        0.6984,
+        -0.1564
+       ],
+       [
+        -0.1106,
+        0.1106,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.02
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0866,
+       -0.0263,
+       -0.4092
+      ],
+      "orientation": [
+       [
+        0.5,
+        -0.866,
+        0.0
+       ],
+       [
+        0.8554,
+        0.4938,
+        -0.1564
+       ],
+       [
+        0.1355,
+        0.0782,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.037,
+     0.2,
+     0.036
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.1512,
+       -0.0217,
+       -0.4084
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        -0.9659,
+        0.0
+       ],
+       [
+        0.954,
+        -0.2556,
+        -0.1564
+       ],
+       [
+        0.1511,
+        -0.0405,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.022
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.1229,
+       0.0267,
+       -0.4008
+      ],
+      "orientation": [
+       [
+        0.9659,
+        -0.2588,
+        0.0
+       ],
+       [
+        0.2556,
+        0.954,
+        -0.1564
+       ],
+       [
+        0.0405,
+        0.1511,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.026
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0866,
+       -0.1251,
+       -0.4248
+      ],
+      "orientation": [
+       [
+        -0.5,
+        -0.866,
+        0.0
+       ],
+       [
+        0.8554,
+        -0.4938,
+        -0.1564
+       ],
+       [
+        0.1355,
+        -0.0782,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.035,
+     0.2,
+     0.042
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.1229,
+       -0.1781,
+       -0.4332
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        -0.2588,
+        0.0
+       ],
+       [
+        0.2556,
+        -0.954,
+        -0.1564
+       ],
+       [
+        0.0405,
+        -0.1511,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.028
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.1512,
+       -0.1297,
+       -0.4255
+      ],
+      "orientation": [
+       [
+        0.2588,
+        -0.9659,
+        0.0
+       ],
+       [
+        0.954,
+        0.2556,
+        -0.1564
+       ],
+       [
+        0.1511,
+        0.0405,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.032
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.1745,
+       -0.4326
+      ],
+      "orientation": [
+       [
+        -1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        -0.9877,
+        -0.1564
+       ],
+       [
+        0.0,
+        -0.1564,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.037,
+     0.2,
+     0.048
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0283,
+       -0.232,
+       -0.4417
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        0.7071,
+        0.0
+       ],
+       [
+        -0.6984,
+        -0.6984,
+        -0.1564
+       ],
+       [
+        -0.1106,
+        -0.1106,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.034
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -0.0283,
+       -0.232,
+       -0.4417
+      ],
+      "orientation": [
+       [
+        -0.7071,
+        -0.7071,
+        0.0
+       ],
+       [
+        0.6984,
+        -0.6984,
+        -0.1564
+       ],
+       [
+        0.1106,
+        -0.1106,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.038
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0866,
+       -0.1251,
+       -0.4248
+      ],
+      "orientation": [
+       [
+        -0.5,
+        0.866,
+        0.0
+       ],
+       [
+        -0.8554,
+        -0.4938,
+        -0.1564
+       ],
+       [
+        -0.1355,
+        -0.0782,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.035,
+     0.2,
+     0.054
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.1512,
+       -0.1297,
+       -0.4255
+      ],
+      "orientation": [
+       [
+        0.2588,
+        0.9659,
+        0.0
+       ],
+       [
+        -0.954,
+        0.2556,
+        -0.1564
+       ],
+       [
+        -0.1511,
+        0.0405,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.04
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.1229,
+       -0.1781,
+       -0.4332
+      ],
+      "orientation": [
+       [
+        -0.9659,
+        0.2588,
+        0.0
+       ],
+       [
+        -0.2556,
+        -0.954,
+        -0.1564
+       ],
+       [
+        -0.0405,
+        -0.1511,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.044
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0866,
+       -0.0263,
+       -0.4092
+      ],
+      "orientation": [
+       [
+        0.5,
+        0.866,
+        0.0
+       ],
+       [
+        -0.8554,
+        0.4938,
+        -0.1564
+       ],
+       [
+        -0.1355,
+        0.0782,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.037,
+     0.2,
+     0.06
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.1229,
+       0.0267,
+       -0.4008
+      ],
+      "orientation": [
+       [
+        0.9659,
+        0.2588,
+        0.0
+       ],
+       [
+        -0.2556,
+        0.954,
+        -0.1564
+       ],
+       [
+        -0.0405,
+        0.1511,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.046
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.1512,
+       -0.0217,
+       -0.4084
+      ],
+      "orientation": [
+       [
+        -0.2588,
+        0.9659,
+        0.0
+       ],
+       [
+        -0.954,
+        -0.2556,
+        -0.1564
+       ],
+       [
+        -0.1511,
+        -0.0405,
+        0.9877
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.025,
+     0.08,
+     0.05
+    ],
+    "Color": [
+     1.0,
+     0.9765,
+     0.949
+    ],
+    "Material": "SmoothPlastic",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "CleanACat_Outfit_SnowflakeCollar",
+   "className": "Part",
+   "properties": {
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.0,
+       -0.0757,
+       -0.417
+      ],
+      "orientation": [
+       [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       [
+        0.1564,
+        0.0,
+        0.9877
+       ],
+       [
+        -0.9877,
+        0.0,
+        0.1564
+       ]
+      ]
+     }
+    },
+    "Size": [
+     0.075,
+     0.1,
+     0.1
+    ],
+    "Color": [
+     0.6039,
+     0.4157,
+     0.2039
+    ],
+    "Material": "Neon",
+    "Anchored": true,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CastShadow": false,
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth",
+    "Shape": "Cylinder"
+   }
+  }
+ ],
+ "properties": {
+  "WorldPivotData": {
+   "OptionalCFrame": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "orientation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ }
+}

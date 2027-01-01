@@ -1,0 +1,10 @@
+---
+name: pass-info
+description: Pack price 199 (issue 3389, PR 3446) and info buttons on passes and packs (issue 3388, passInfo, PR 3453)
+---
+- Derek 2026-12-16: Stylish and Royal packs 199 Robux each ("only cosmetics"). Dev price set 2026-12-16 16:07 UTC through store-setup regular-prices only StylishPack,RoyalPack (Stylish id 3742212147, Royal 3742212155). LIVE set 2026-12-18 00:10 UTC (run 50189032947, Stylish 3742212650, Royal 3742212659 now 199; verified by list run). Trap: the 12-17 live push (build 96) did not include store prices; a live code push never changes Roblox prices, store-setup on live is its own step. Adventure (399) and Dreamy (599) unchanged.
+- passInfo (PR 3453): "i" on all passes, 4 packs and Every Pass; PassInfoRules holds lines and picture rows; pictures are existing uploaded item icons (Outfit*, Theme*, Shop*). Follow-up not done: Blender renders of looks worn on cats and a decorated spa, then upload.
+- Traps: run stylua only on your own files (explicit tools/ paths get reformatted); ShopLook has its own dot conditions besides ShopWindow; gate renders icons as blank squares.
+- PR 3435 (passGrid) was still open: merge newest main into 3453 if it lands first.
+- Derek 2026-12-22 5:11 PM ET: "make all packs 199 robux not whatever they are prices on dev", and some packs are on dev but not live. All packs 199 on dev and live (so Adventure and Dreamy too; coordinator's reading). Issue 3998, PR 4018. Dev: all four 199 since 2026-12-22. Live: Adventure 3750228235 and Dreamy 3750228250 made at 199 with pictures, ON SALE since 2026-12-23 00:08 UTC (live version 107 from f7be4454 holds their ids; run 51204750960). Way that worked: make off sale, ids in a PR, live publish, then store-setup live regular-prices with only. Starter Pack left at 199 regular, 99 on the launch sale (thread's reading, told to Derek).
+- Cause of "on dev not live" for packs: switches were on in live, but the live products were never made, so ids were 0. A flags compare never shows this; compare Products.luau ids too.

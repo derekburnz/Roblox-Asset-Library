@@ -1,5 +1,5 @@
 --!nonstrict
--- Vendored from https://github.com/MadStudioRoblox/ProfileStore (MIT). Do not edit; replace the whole file to update.
+-- Vendored from https://github.com/MadStudioRoblox/ProfileStore (Apache-2.0, text in ProfileStore.LICENSE.md; the first two lines are ours). Do not edit; replace the whole file to update.
 --[[
 MAD STUDIO (by loleris)
 

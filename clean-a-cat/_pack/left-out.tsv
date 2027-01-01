@@ -1,0 +1,1266 @@
+# game repo path	reason
+.claude/agents/asset-artist.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/game-designer.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/growth-analyst.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/luau-engineer.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/luau-reviewer.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/qa-playtester.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/sound-designer.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/ui-designer.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/agents/vfx-animator.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/hooks/hard-rules.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/settings.json	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/THIRD_PARTY.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/animation-vfx/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/asset-pipeline/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/audio-pipeline/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-asset-qa/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/references/api-changes-5x.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/references/bpy-patterns.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/references/workflows.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/scripts/_bpyx.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/scripts/env_report.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/scripts/run_in_blender.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-core/scripts/skill_aliases.txt	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/references/godot-web.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/references/roblox.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/references/unity.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/references/unreal.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/references/verify-delivery.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/scripts/_bpyx.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/scripts/check_export.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-export-pipelines/scripts/export_asset.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-game-optimization/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-game-optimization/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-game-optimization/scripts/_bpyx.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-game-optimization/scripts/make_lods.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-game-optimization/scripts/mesh_stats.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/scripts/_bpyx.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/scripts/auto_retopo.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/scripts/texel_density.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-retopology-uv/scripts/uv_pack.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/references/blender-mcp-tools.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/references/export-rules.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/references/open-cloud-assets.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/references/workflow.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/check_mesh.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/export_fbx.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/lib/common.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/render_preview.py	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/run_blender.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/blender-to-roblox/scripts/upload-asset.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/code-review-checklist/LICENSE-el4cteo	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/code-review-checklist/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/concept-visuals/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/devlog/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/references/licenses.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/references/safety.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/references/sources.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/credit.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/fetch.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/lib/common.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/scan-model.luau	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/scan-model.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-resources/scripts/search.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-skills/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/find-skills/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/gdd-onepager/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/karpathy-guidelines/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/luau-conventions/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/merge-and-publish/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/monetization-policy/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/page-video/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/playtest-report/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/ponytail/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/ponytail/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/remote-security-checklist/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/repeat-pass/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-analytics-instrumentation/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-analytics-instrumentation/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-analytics-liveops/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-analytics-liveops/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-audio/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-audio/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-characters-animation/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-characters-animation/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-characters-animation/references/character-controller-library.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-code-review/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-code-review/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-code-review/references/deprecated-apis.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-community-ops/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-community-ops/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-creator-store-security-audit/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-creator-store-security-audit/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/metadata.json	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/agent-safety.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/datastore-persistence.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/engine-release-history.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/file-formats-and-assets.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/input-action-system.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/legacy-migration.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/luau-fundamentals.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/mcp-integration.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/mcp-skills-and-open-cloud.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/moderation-and-sandboxing.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/monetization.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/networking.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/parallel-luau-and-profiling.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/performance-optimization.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/project-structure.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/security-hardening.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/studio-plugins-and-limits.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/ui-systems.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/worked-examples-ops.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-dev-skill/references/worked-examples.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-doctor/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-doctor/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-doctor/scripts/doctor.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-doctor/scripts/lib/common.sh	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-gui/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-gui/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-gui/references/full.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-input/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-input/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-mobile-playtest/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-mobile-playtest/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-performance/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-performance/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-performance/references/profiling.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-policy-compliance/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-policy-compliance/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-publishing-discovery/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-publishing-discovery/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-release-operations/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-release-operations/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-testing/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-testing/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-testing/references/cloud-test-runner.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui-genre-studs/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui-genre-studs/NOTICE.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui-genre-studs/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/roblox-ui/references/styling-and-frameworks.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/root-cause/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/root-cause/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/routine-upkeep/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/studio-test-movement/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/ui-review/LICENSE-anti-slop	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/ui-review/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/unslop/LICENSE	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+.claude/skills/unslop/SKILL.md	agent setup (skills, helper roles, hooks, settings): it lives in derekburnz/Roblox-Game-Template
+docs/growth/go-live/accessoryPacks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/achieveLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/adHold.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/adWord.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/adventStar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/allPasses.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/anyTwoBuilds.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/arrowClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/arrowGate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/arrowHold.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/arrowRing.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/askAfter3.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/askGoes.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/autoTubDrop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/awardsEarly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/awardsFull.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/awayLineClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/awaySeen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/awayTop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/backClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/barRound.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/barsFaster.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/barsMove.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/barsNeverStick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bedCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellBeside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellReal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellsGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bellsNewDay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bestAlways.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bestPoint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigBuild.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigPrint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigTextHud.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigTextMenus.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigTextRows.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigTextSpots.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bigTextTrue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/blueWater.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardLeave.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardRead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardUpdates.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boardsGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bombQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostBeside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostBuyNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostPrice.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostPriceBelow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostSooner.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boostWholeWash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boothKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowEasy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowInPictures.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowPoint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowRim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowSeat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bowShow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boxGuideFind.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boxPoint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boxSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boxTipClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/boxWalkOpen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/brushHold.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/brushQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/brushTurn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bubblePad.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bubblePics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/bubbleVeil.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildDrop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildInstant.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildName.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildPhoneFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildProgress.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildScene.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildStepOrder.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildTick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildTop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/buildWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderAway.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderGround.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderKit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderMove.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/builderTwo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/calmCamera.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/calmCards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/calmFinger.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/calmTips.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cameraLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cameraMode.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cameraThruDay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cardAfterClaim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cardSooner.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/carryStay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/catPassFast.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/catPassInfo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/catsBook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ceilingLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/checkinBig.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/checkinNoSkip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimAllMiddle.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimAllOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimAllTop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimClose.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimCoins.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimPic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/claimWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawGlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawNails.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawParts.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawPick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawTap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clawWater.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cleanFunnels.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cleanSparkle.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clipStay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/clipWater.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/closedAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/codeRewards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/codeWhy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/codesTabFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/codesTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/codesWalkUp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/coinBoostButton.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/coinOfferTile.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/coinsBare.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/comeBackNotify.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/comeBackReal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/comeBackStore.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cosmeticCrates.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/countQueue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/counterJump.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/counterLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/counterWall.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateBang.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateBeside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateFlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateGoal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateHeldFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateLateOut.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateLineRight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateNoBuy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateNotes.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateOneLine.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateOneTap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateOpenAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/cratePopOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateRowSlots.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateShelf.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crateWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/createdStamp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crewBackWord.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crewNoLine.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/crewPlay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dailyCards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dailyCrateClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dailyFive.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dailyGoal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dailyRich.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dayStart.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dayTwoSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorAny.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorCrates.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorInBuild.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorOwned.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorRarity.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorRoll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/decorRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/deepBrown.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/deviceWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dirtSteps.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dirtWhole.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dirtyGoal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doneClose.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doorFlagsKept.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doorLeave.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doorMarks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doorOpens.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/doorWalk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dropClean.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryBadge.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryHold.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryIcon.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryOwn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryPatches.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryShake.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/drySlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/dryerLevels.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/edgeRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/emptyDoors.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/emptyLeaves.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/emptyMatHide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/emptyWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/epicLilac.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/equipBestBatch.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/equipNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventAsk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventDing.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventFunnel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventIcons.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventNotify.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventTally.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/eventTimeLeft.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/everyTip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/exampleFeature.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionBoard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionDesk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionGuide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionNotify.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/expeditionRing.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/faceFront.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/faintCursor.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/featuredBuys.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/featuredFull.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackNoteKept.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackSendPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackSender.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackText.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/feedbackWalkUp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fillNoLift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fillOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/filthyFilm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/finaleShow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/finishEvery.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/finishOneTap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/finishShow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstClaimArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstEpic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstLoud.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstSooner.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstTakeBig.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstTwo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/firstWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/foamFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/foamPoint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/foamTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/foamTurn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/foamWrap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetCard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetOpen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetSign.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetSolo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetStand.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/freePetWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/frontLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/furRipple.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseAllClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseCalm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseCheer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fuseSlots.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fussyCalm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/fussyCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/gachaAllOwned.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/gamepadNav.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/gamepadSafeBuy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/gapTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ghostGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftAllPic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftBoard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftGreen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftLand.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftLead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftNoCard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftNoWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftReveal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftTick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftTop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftsNoFlash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giftsTomorrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giveUp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giveUpClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giveUpPhoto.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/giveUpSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/glassDoors.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/globeChime.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/globeGift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/globeKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/globeOpen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/globeTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goAfford.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goPlayGift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goRealCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goStarted.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goTub.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalAutoClaim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalCardFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalCardPanel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalEdge.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalEnd.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalFunnel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalGiftOpen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalLevelWord.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalPace.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalSlim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalSnug.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalTapAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalTouch.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goalVariety.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/goldCrates.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/grimeCoat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupAsk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupCrates.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupGift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupGiftClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupGiftPress.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupGiftTap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/groupStand.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/guestTubs.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/halfVolume.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/handDryer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/headRuler.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/headsWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/heartGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperAway.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperHandOver.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperModelFaces.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperPetTwo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperReach.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperShort.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperTabs.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/helperWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hiddenMarks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hintAim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hintClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hintClearControls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hintsToggle.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hireAgain.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hireLead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hireSpot.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/holdPauses.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/holdWhileWashing.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/homeDoorCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/homeFar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/homeGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelEarly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelExpeditions.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelGroupSkip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelHops.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelLife.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelPath.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelPlay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelSkipPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hotelStroll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hudDeclutter.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hudPolish.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hudReady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hudSize.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/hudStaged.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexClaimSeen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexDoneGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexEarly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexLegend.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexNoEvent.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexNoGoals.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexOdds.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexOneList.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexPlainBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/indexThin.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/infoClosePic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkCover.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkEvery.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkPlugs.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkSpread.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inkWorld.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/insideLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/introWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inviteChip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/inviteTop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/jingleEpic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/joinBreath.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/joinFast.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/joinPromptCheck.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/keepFull.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/keepPaidItems.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/kidWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leadCalm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leakQuests.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveHalves.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveLoud.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveSell.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveTrack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/leaveWhere.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/legendLess.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/legendPolish.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/levelEvery.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/levelQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/levelSnappy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/likeOneX.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lineVariety.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/listOff.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/listStays.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/listTrim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/loadWhole.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/loadingScreen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/loadingTips.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lockCover.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lockDark.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lockTierText.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lockWhy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lookOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lookSpread.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksBare.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksEasy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksOwned.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksPacks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/looksSwap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/loopQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/lowDirt.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/luckBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/mainQuest.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/mainQuestNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/mainQuestPays.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/markPop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketFree.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketInfo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketLead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketMore.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/marketRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/matStay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/menuEdgeFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/menuFrame.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/menuIcons.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/menuTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/meterClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/momentOffer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/moreSpecials.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/moreWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/mudSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/muddyGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/musicPlayer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/newsGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/nextCatCarry.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noBandCoins.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noDayDots.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noGiftStand.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noOldCrateArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noSkipRewards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/noStepCount.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/notifyAsk3.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/notifyAskTrue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/notifyReal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/notifySure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oddsNormalRoll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oddsSoft.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/offerBeside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/offerFits.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/offerSmall.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oldRefundLow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/onboardingV4.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneCrate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneGuide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneInvite.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneList.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneLookCrate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/oneTracker.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/openArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/openLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/openRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/outsideLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/overheadLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownPrice.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerHeads.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerMode.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerSpectate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerSpectateDirt.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerSpectateTime.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ownerSpectateWash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/packAfterGift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/packPreview.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padAdSafe.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padBow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padClaim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padGaps.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padGiveUp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padGuides.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padLead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padLetGo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padLost.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padMenu.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padNames.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padOrder.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padPopFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padPops.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padRolls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padStart.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padSticks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padWash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padWindow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/padWordRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/paidSwitches.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/paperBehind.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passAllPic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passBanner.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passButton.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passChristmas.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passGrid.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passInfo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passKeep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passNoWear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passOpenFast.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passOpenSmooth.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passPageOwn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passPanel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passPitch.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passRetry.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passSales.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passSeasonTwo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passShortWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/passTabRests.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/patternLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/pauseSummary.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/pawLess.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/payBalance.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/payLight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/perfumeAim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/perfumeBeat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/perfumeJet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/perfumeNear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/perfumeQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petAccessories.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petBeside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petEven.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petRows.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petStacks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petTileClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petTrim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petsFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petsIcon.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petsLeft.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petsQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/petsRoomy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/phoneFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/phoneList.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/phoneMenu.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/phoneSteps.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoBeat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoInView.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoMove.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoOneArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoStay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/photoTap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/pickHold.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/pillJumpClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/plainWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/playBoard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/playGiftSteps.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/plusPerks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/popRight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/popSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/popsWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/presentsAtEnd.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/pressHand.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/printBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/printGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/privateServers.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/profileTabPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/promptIcons.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/putOutView.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/quadCoins.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questBarGreen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questCards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questClaimOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questClaimRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questCount.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questFinale.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questLead.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questLeadLate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questRarity.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questRows.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questSteps.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questTabPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questTapClaim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questTen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questTight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/questTint.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/quietHints.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/quitWhen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rarityLadder.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/readyArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/readyFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapBeforeAfter.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapCalm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapClaim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapDaily.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapDryWord.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapEven.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapHire.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapHireIn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapHireNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapLoneLeft.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapMiddle.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapPick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapPickWide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapShampoo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapStars.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/recapTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/redeemPic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/resetAnyone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/returnOwnDay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/returnWho.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rewardBurst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rewardsOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rightWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ringBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ringDoorCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ringFront.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/ringKeepsOwn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rinseNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rinseRest.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rinseSnap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rollAnywhere.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rollNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/roofLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/roofSplit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/roomEdge.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/roomFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/roomsGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rowFinish.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/rowTapWide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/saleEnds.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/saveCreep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/saveSettings.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/saveSlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/saveWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneEach.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneReal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneSkipButton.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sceneWalk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/scrubFair.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/scrubGrit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/scrubSpot.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/seatApart.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/secondTake.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/settingsDropdowns.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/settingsEdges.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/settleLoop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sfxPass.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shakeQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shampooEarly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shampooFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shampooGift.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shampooGoal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shampooOn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shardFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shelfPages.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shelfReady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shelfShow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shelfWhole.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopCards.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopCheapFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopFunnelV2.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopLook.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopOneBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopOnly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopPage.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopRoomy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopScroll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopTrack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopTrim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shopTrue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shortEvery.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shortMenuFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/shortRed.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/showMeArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/showMePic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/showerGlide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/signClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/signDecor.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/siteFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/skipClean.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/skipNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/skyFade.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/skySlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sleepStill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/slotTrue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/slotsClose.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/slotsFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/smallFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/snowCrate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/snowNoCap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/soapNoCard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/softLight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/softMarks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/solidWalls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/songSkip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/soundTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaClearCard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaDecorTab.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaEarly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaLevelScene.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaQuick.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaRarer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaSide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spaTiersFree.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/specialRuby.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/specialSoon.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spongePassSoap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/spotsFoam.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sprayClears.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sprayFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stallStock.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stallTrim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stampQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/standsAside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starOnly.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starsStill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterAfterReset.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterBuyNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterHero.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterInPasses.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterPlain.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterSlow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterStack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterTile.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterTitle.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterTriple.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/starterTwenty.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stashBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stashMore.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stationLayout.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stepLineRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stepsFinish.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/strikeClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stuckAfford.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stuckAfterWash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stuckClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stuckGo.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/stuckOffCat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sudsFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sudsHop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sudsQuickTip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/supplyBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/supplyCountByUse.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/supplyPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/supplyUsing.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/supporterAmounts.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/sureClean.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabFade.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabFill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabFrame.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabFrameFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabPics.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRowCalm.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRowFirst.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRowPop.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRowStill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabRowWide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabWidth.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tabWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagAlways.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagBig.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagInside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagLevel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagOneSize.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tagSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeButton.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeClose.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeFace.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeNear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeNoWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeOnSit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeOne.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeQuiet.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeSat.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeTipClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeUnderClock.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/takeWordsClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tallTuck.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tapArrow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tapOutBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tapOutClose.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tapRub.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/teleportSpa.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/textFloorTrue.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/textInk.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/textSizeFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/thankYouItem.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/themeFloor.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/thumbClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tierBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tierClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tinyPhone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tipFloor.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tipJarRemoved.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tipLip.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tipsOffer.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/titleStay.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/titlesTab.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toastPlain.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tomorrowRecap.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tomorrowSoon.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolLevels.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolRows.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolSides.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolSteep.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolTableRight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/toolsMaxed.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/topIconRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/topRightClear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/topScrolls.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/topSupporters.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/touchKey.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/townGifts.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/townWinter.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/trailRound.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/trailShort.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/treatsSnappy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/treatsTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/treeAside.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tripAfterWash.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tripBright.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tripFull.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tripOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tripleWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/trueBrown.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/trueWords.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tubInBuild.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tubNoPill.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tubNow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/tubTabFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/turnClean.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/turnSure.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/underBar.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/viewSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/visitFunnel.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/visitSpas.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/visitorGoalGone.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/visitorPopOnce.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/waitCarrier.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/waitIdles.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/waitWindow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/walkSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/walkUpStands.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/wallLooks.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/wallpaperOn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/warmGreys.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/warmTheme.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washFinal.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washGlide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washGlideAll.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washKitMore.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washLabelsLate.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washLight.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washMusic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washNear.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washNoSite.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washNoWait.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washOwn.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washSharp.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washShow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washStage.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washThorough.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washTidy.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washTimeFloor.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washToolSeen.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washTrim.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washTubsHide.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/washUiFixes.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/wearPictures.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/wearSlots.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/weekCrateCard.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/wetShade.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowBack.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowBig.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowCentre.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowFit.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowPreload.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowRoom.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowSteady.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/windowTabRow.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/xmasMusic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/xmasSpaMusic.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/youFace.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/zRest.md	one note per live switch: only means something inside the game repo
+docs/growth/go-live/zoomNear.md	one note per live switch: only means something inside the game repo
+docs/playtests/captures/3685-first-minute-32b49ca/01-t009-open-the-box.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/02-t055-at-box.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/03-t080-pick-him-up.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/04-t090-take-him-to-the-tub.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/05-t105-wash-scrub.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/06-t124-wash-brush.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/07-t150-wash-photo.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/08-t165-meet-suds-recap.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/09-t180-spa-open-take-the-cat.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/10-t207-take-the-cat-counter-off-screen.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/3685-first-minute-32b49ca/11-t222-put-the-cat-in-the-tub.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/after-live-push-2026-12-23/pad-build-press-to-finish.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/after-live-push-2026-12-23/pad-wash.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/after-live-push-2026-12-23/pc-supplies-price-text.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/after-live-push-2026-12-23/pc-two-builds.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/after-live-push-2026-12-23/phone-teleport-spa-over-card.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/01a-go-on-the-goal-card-does.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/01b-go-on-the-goal-card-does.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/01c-go-on-the-goal-card-does.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/01d-go-on-the-goal-card-does.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/02a-spa-button-home-stays-hidden-in.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/02b-spa-button-home-stays-hidden-in.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/03a-winter-bells-intro-plays-over-the.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/04a-pets-window-on-a-small-phone.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/04b-pets-window-on-a-small-phone.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/04c-pets-window-on-a-small-phone.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/05a-christmas-pass-throws-console-errors-on.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/06a-gamepad-button-pictures-are-drawn-over.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/06b-gamepad-button-pictures-are-drawn-over.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/06c-gamepad-button-pictures-are-drawn-over.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07a-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07b-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07c-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07d-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07e-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07f-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/07g-tab-row-jumps-between-tabs-of.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/08a-yellow-arrow-sits-on-the-starter.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/08b-yellow-arrow-sits-on-the-starter.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/09a-fusing-pets-shows-no-celebration.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/09b-fusing-pets-shows-no-celebration.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/09c-fusing-pets-shows-no-celebration.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/10a-travelling-stall-is-crowded-on-a.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/10b-travelling-stall-is-crowded-on-a.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/11a-play-gifts-amounts-half-hidden.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/11b-play-gifts-amounts-half-hidden.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/12a-feedback-choices-have-no-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/13a-royal-crate-says-check-in-day.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/13b-royal-crate-says-check-in-day.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/14a-first-dry-shows-blank-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/14b-first-dry-shows-blank-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/15a-free-cat-popup-lands-on-top.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/16a-spa-level-wording.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/16b-spa-level-wording.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/17a-index-and-quests-are-short-on.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/17b-index-and-quests-are-short-on.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/18a-view-button-on-a-gamepad-picks.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/19a-level-toast-has-a-blank-picture.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/20a-crate-popups-all-show-the-same.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/20b-crate-popups-all-show-the-same.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/20c-crate-popups-all-show-the-same.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/21a-spa-decor-cards-look-locked-but.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/22a-shop-on-a-small-phone.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/22b-shop-on-a-small-phone.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/23a-pass-names-cut-on-a-small.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/24a-christmas-pass-crown-covers-a-word.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/25a-yellow-arrows-cover-words-and-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/25b-yellow-arrows-cover-words-and-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/25c-yellow-arrows-cover-words-and-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/25d-yellow-arrows-cover-words-and-pictures.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/26a-town-signs-overlap-the-hud.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/27a-sign-names-differ-from-their-windows.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/27b-sign-names-differ-from-their-windows.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/28a-two-end-dates-for-christmas.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/28b-two-end-dates-for-christmas.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/29a-free-snow-globe-roll-needs-a.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/29b-free-snow-globe-roll-needs-a.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/30a-pet-reward-card-is-see-through.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/30b-pet-reward-card-is-see-through.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/31a-big-empty-gaps-on-large-screens.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/31b-big-empty-gaps-on-large-screens.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/31c-big-empty-gaps-on-large-screens.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/32a-small-wash-screen-items.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/bugrun-2026-12-22/32b-small-wash-screen-items.jpg	playtest screenshots: a screen can show a player's name
+docs/playtests/captures/hire-ring-4982/gate-before-after.png	playtest screenshots: a screen can show a player's name
+library/areas/growth/past-work/video-takeaways-2026-12-05.md	names an ad budget figure, and money numbers stay out of public repos
+library/areas/growth/transcripts/2026-12-06/fEeZhVkvywI.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-07/Df9nIg_SlF6.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-07/DfYTnaJFcMP.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-07/DfyDmEyBEAO.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-07/DgP6f32vdxA.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/gnomecode-funnel-analytics-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/rdc2025-analytics-experimentation-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/rdc2025-retention-playbook-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/roblox-creators-funnel-economy-events-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-08/royaldev-funnels-guide-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-09/1of1himself-marketing-strategy-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-09/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-09/biswash-claude-session-history-reel-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-09/oddtown-get-players-fast-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-09/tap-100-ccu-ai-game-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-16/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-16/oksitaine-preroll-ads-reel-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-20/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-20/ghostless-wan22-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-20/masty-first-minute-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-20/theopenstack-six-repos-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/alexprompter-claude-rules-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/deathsteelgame-987-shorts-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/instagram-agent-skill-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/jayantcreates-five-reel-styles-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/lostandlucky-icm-abstraction-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/nvidia-noca-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/oogwaybusiness-python-engine-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/stefanintech-three-agent-rules-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-23/video-agent-skills-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-24/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-24/evolvingai-boris-cherny-twelve-tips-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/artofthepossible-verification-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/cristiancruz-feature-map-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/hamzasghir-setup-audit-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/hyperworkai-boris-cherny-setup-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/itisjiwan-skill-cost-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/jensheitmann-four-repos-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/jonocatliff-sleepytoken-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-25/theaichapter-kernel-prompts-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-27/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-27/researchingai-ten-skills-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-28/README.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-28/decodedani-claude-reel-system-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/2026-12-28/writerguy-claude-video-sound-notes.md	other people's videos written out as text: not ours to publish again
+library/areas/growth/transcripts/README.md	other people's videos written out as text: not ours to publish again
+library/areas/sync/studio-reports/05f52040b-2026-12-20/README.md	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/05f52040b-2026-12-20/outside-back-no-hedge.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/05f52040b-2026-12-20/outside-front-platform.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/05f52040b-2026-12-20/spa-ceiling-zoomed-out.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/0fdc30c64-2026-12-20/README.md	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/0fdc30c64-2026-12-20/free-pet-card.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/0fdc30c64-2026-12-20/free-pet-claimed.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/0fdc30c64-2026-12-20/hotel-annex-bubble-look.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/README.md	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/board-open-gift-card.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/hotel-back-windows.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/hotel-expedition-desk.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/pets-epic-lilac.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/quests-today-blush.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/quests-week-blush.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/take-button-close.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/5e0db1ca9-2026-12-20/town-rings-top.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/README.md	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/globe-open-item-epic.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/globe-open-shake.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/globe-open-summary-x5.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/snow-globe-odds.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/snow-globe-roll-confirm.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/snow-globe-window.jpg	one-off Studio check reports with screenshots: a screen can show a player's name
+library/areas/sync/studio-reports/f1ed60a70-2026-12-20/winter-bells-booth.jpg	one-off Studio check reports with screenshots: a screen can show a player's name

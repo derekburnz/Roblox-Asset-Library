@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="states" content="trail,line,tip,dim,suds">
+<title>Tutorial pointers</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* The tutorial's three pointers, shown as one first session. All of it sits behind an off switch in the game, and
+   the player presses every step: nothing here opens a window, presses a button or moves the player.
+
+   trail  Step 1: green arrows flow along the floor to the next customer, and a gold arrow bobs over them.
+          Both are things in the world (a floor beam and a billboard), so they are drawn on the world picture.
+   line   Derek, 2026-11-25: "use the green or yellow transparent arrow lines starting from character to destination for
+          tutorial stuff with an arrow at the end pointing at it". One see-through green band on the floor from the
+          player's feet to the spot, a soft light running along it toward the spot, and one big arrowhead at its end
+          that points at the thing to use. No ring and no floating arrow: the line is the whole pointer. Switch
+          trailLine (with it off, the chevron trail above stays).
+   tip    The step pill at the top: a gold count chip ("4 / 8") and one short instruction on a cream pill (Derek liked
+          this in Pet Store Tycoon, 2026-11-24: "the tutorial steps are very well done. feels easy to follow"). It takes
+          the goal line's place, so there is still only one thing at the top centre. The same gold arrow bobs over the
+          thing to use. Every state shows the pill.
+   dim    The screen dims, a bright gold outline lights the one HUD button to press, one gold arrow points at it and a
+          few words say what to do.
+          The game then waits for the player's own tap.
+
+   suds   Suds' help bubble (switch sudsBubble): his face pokes over the card's top left corner, a title of two or three
+          words, one short line that says why, one button that does the step and a small X. It sits at the bottom
+          centre between the thumbstick and the jump button, at most 560 design px wide. It shows only at a step or an
+          unlock, once per save, and never points at anything sold for Robux. "Show me" moves the focus (Suds trots to
+          the thing, or the dim plus arrow for a HUD button); the player still taps the thing itself.
+
+   The first-session HUD is quiet: a button appears when its step teaches it, so here only Index is on screen. Taught
+   in the HUD's own order, the newest button is always the last one, and the arrow always has free room to its right. */
+
+/* ---------- the HUD, copied from hud.html ---------- */
+.top { position: absolute; top: calc(58px / var(--s) + 6px); }
+.goal { left: 50%; transform: translateX(-50%); top: 14px; display: flex; align-items: center; gap: 10px; font-size: 30px; white-space: nowrap; }
+.goal .ic { font-size: 34px; }
+.money { right: 22px; top: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.money .coins { display: flex; align-items: center; gap: 8px; font-size: 46px; line-height: 1; }
+.money .coins .ic { font-size: 48px; }
+.lvl { display: flex; align-items: center; gap: 8px; }
+.lvl .lv { font-family: var(--font-head); font-size: 18px; color: #fff; background: #a45be6; border: 3px solid var(--ink); border-radius: 14px; height: 30px; padding: 0 10px; display: grid; place-items: center; }
+.lvl .xpb { width: 150px; height: 20px; }
+.side { left: 20px; margin-top: 18px; display: grid; grid-template-columns: repeat(2, 76px); gap: 40px 16px; --b: 76px; }
+.prompt { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; }
+.key { min-width: 48px; height: 48px; padding: 0 10px; border-radius: 12px; border: 4px solid var(--ink); background: #fff; display: grid; place-items: center;
+  font-family: var(--font-head); font-size: 22px; box-shadow: 0 4px 0 var(--ink); }
+body.touch .key { display: none; }
+body.short .side { grid-template-columns: repeat(4, 66px); gap: 0 14px; --b: 66px; }
+body.short .side .rbtn { width: 66px; height: 66px; font-size: 38px; border-radius: 20px; }
+body.short .money { flex-direction: column; gap: 4px; }
+body.short .lvl .xpb { width: 120px; }
+
+/* words on the world with a clean ring: the fill is painted over a thick stroke, plus the kit's drop */
+.ol { color: #fff; font-family: var(--font-head); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 3px 0 var(--ink); }
+
+/* ---------- step pill: in the goal line's place ---------- */
+.steppill { gap: 12px; background: var(--cream); border: var(--stroke) solid var(--ink); border-radius: 22px; box-shadow: 0 var(--lip) 0 var(--ink);
+  padding: 6px 20px 6px 8px; z-index: 55; }
+.steppill .n { font-family: var(--font-head); font-size: 22px; background: #ffd84d; border: 3px solid var(--ink); border-radius: 14px; padding: 2px 12px; line-height: 1.2; }
+.steppill .w { font-family: var(--font-head); font-size: 30px; color: var(--ink); }
+body.short .steppill .n { font-size: 19px; }
+body.short .steppill .w { font-size: 26px; }
+
+/* ---------- trail and bobbing arrow: drawn in the world picture's own pixels so they stay on the floor ---------- */
+.ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bob { animation: bob .55s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+.ringpulse { animation: ringpulse 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes ringpulse { from { opacity: .95; } to { opacity: .55; } }
+
+/* ---------- dim: a hole over one button, one arrow, a few words ---------- */
+.rbtn.focus::after { content: ""; position: absolute; inset: -16px -16px -38px -16px; border-radius: 32px; pointer-events: none; z-index: 40;
+  box-shadow: 0 0 0 5px #ffd84d, 0 0 0 9px var(--ink), 0 0 26px 10px rgba(255, 216, 77, .7), 0 0 0 4000px rgba(36, 16, 56, .62); }
+.callout { position: absolute; left: calc(var(--b) + 26px); top: calc(var(--b) / 2 + 4px); transform: translateY(-50%); display: flex; align-items: center; gap: 12px; z-index: 50; white-space: nowrap; pointer-events: none; }
+.callout .pt { font-size: 66px; transform: rotate(90deg); }
+.callout .nudge { display: grid; animation: nudge .55s ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translateX(0); } to { transform: translateX(10px); } }
+.callout .say { font-size: 40px; -webkit-text-stroke-width: 8px; text-shadow: 0 4px 0 var(--ink); }
+body.short .callout .pt { font-size: 60px; }
+body.short .callout .say { font-size: 36px; }
+
+/* ---------- Suds' help bubble: between the thumbstick and the jump button ---------- */
+.sbub-lane { position: absolute; bottom: 22px; left: calc(196px / var(--s)); right: calc(146px / var(--s)); display: flex; justify-content: center; pointer-events: none; z-index: 60; }
+.sbub { position: relative; pointer-events: auto; width: 100%; max-width: 560px; background: var(--cream); border: var(--stroke) solid var(--ink); border-radius: 22px;
+  box-shadow: 0 var(--lip) 0 var(--ink); display: flex; align-items: center; gap: 12px; padding: 12px 50px 12px 104px; }
+.sbub .face { position: absolute; left: -8px; bottom: 10px; width: 100px; height: 100px; border-radius: 50%; border: var(--stroke) solid var(--ink); background: var(--mint); overflow: hidden; }
+.sbub .face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12) translateY(4px); }
+.sbub .tx { flex: 1; min-width: 0; }
+.sbub .h { font-family: var(--font-head); font-size: 26px; line-height: 1.1; }
+.sbub .l { font-size: 19px; font-weight: 800; color: var(--ink-soft); line-height: 1.2; }
+.sbub .btn { flex: none; min-width: 118px; height: 56px; font-size: 24px; padding: 0 16px; }
+.sbub .x { position: absolute; right: -24px; top: -28px; width: 60px; height: 60px; border-radius: 50%; background: var(--red); border: var(--stroke) solid var(--ink);
+  color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 var(--ink); padding: 0; }
+.sbub .x svg { width: 26px; height: 26px; }
+body.short .sbub { padding-left: 92px; padding-right: 46px; gap: 10px; }
+body.short .sbub .face { width: 86px; height: 86px; }
+body.short .sbub .h { font-size: 23px; }
+body.short .sbub .l { font-size: 17px; }
+body.short .sbub .btn { min-width: 100px; height: 50px; font-size: 21px; }
+
+@media (prefers-reduced-motion: reduce) { .bob, .ringpulse, .callout .nudge { animation: none; } }
+</style>
+</head>
+<body>
+<div id="screen"><div id="stage">
+  <!-- trail: outside the spa, customers wait by the door -->
+  <div class="world" data-only="line" style="background-image:url(img/world-street.jpg)">
+    <svg class="ground" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="gline"></g></svg>
+  </div>
+  <div class="world" data-only="trail" style="background-image:url(img/world-street.jpg)">
+    <svg class="ground" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g id="trail"></g>
+      <g transform="translate(722 292)"><g class="bob"><path d="M-12 -52h24v26h12L0 0-24 -26h12z" transform="scale(1.15)" fill="#ffd84d" stroke="#45226b" stroke-width="4" stroke-linejoin="round"/></g></g>
+    </svg>
+  </div>
+
+  <!-- tip and dim: inside the spa, the first cat is in the tub -->
+  <div class="world spa" data-only="tip dim suds" style="background-image:url(img/world-spa.jpg)">
+    <svg class="ground" data-only="tip" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g transform="translate(482 212)"><g class="bob"><path d="M-12 -52h24v26h12L0 0-24 -26h12z" transform="scale(1.05)" fill="#ffd84d" stroke="#45226b" stroke-width="4" stroke-linejoin="round"/></g></g>
+    </svg>
+  </div>
+
+  <div class="top goal steppill" data-only="trail line"><span class="n">6 / 8</span><span class="w">Meet the customer</span></div>
+  <div class="top goal steppill" data-only="tip"><span class="n">4 / 8</span><span class="w">Scrub the mud</span></div>
+  <div class="top goal steppill" data-only="dim"><span class="n">8 / 8</span><span class="w">Open your Index</span></div>
+
+  <div class="top money">
+    <div class="coins outlined"><i data-ic="coin"></i><span class="num" data-only="trail line tip">0</span><span class="num" data-only="dim suds">58</span></div>
+    <div class="lvl"><span class="lv">Lv 1</span>
+      <div class="bar xpb" data-only="trail line tip"><i style="width:0"></i></div>
+      <div class="bar xpb" data-only="dim suds"><i style="width:25%;background:linear-gradient(#e2c6ff,#a45be6)"></i></div></div>
+  </div>
+
+  <div class="top side" data-only="dim">
+    <button class="rbtn mint focus" data-tap aria-label="Cat Index"><i data-ic="book"></i><span class="cap outlined thin">Index</span><span class="dot">1</span></button>
+    <div class="callout"><span class="nudge"><i data-ic="arrow" class="pt"></i></span><span class="say ol outlined">Tap Index</span></div>
+  </div>
+
+  <div class="sbub-lane" data-only="suds">
+    <div class="sbub" role="dialog" aria-label="Suds says">
+      <span class="face"><img src="img/portrait_Suds_ink.png" alt=""></span>
+      <div class="tx"><div class="h">New soap!</div><div class="l">Bigger bubbles, faster scrubs.</div></div>
+      <button class="btn green" data-tap aria-label="Show me the new soap"><span class="lbl">Show me</span></button>
+      <button class="x" data-tap aria-label="Close"><i data-ic="x"></i></button>
+    </div>
+  </div>
+
+  <div class="prompt" data-only="tip"><span class="key">E</span><span class="outlined" style="font-family:var(--font-head);font-size:26px">Wash Muffin</span></div>
+</div></div>
+<script src="kit.js"></script>
+<script>
+// The floor trail. The arrows are laid out on the floor (not on the screen) and then drawn in perspective, so they
+// shrink and flatten with distance like a Beam on the ground does in the game. They flow toward the customer.
+(function () {
+  const g = document.getElementById('trail');
+  if (!g) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const HY = 228, CX = 480, C = 800;                       // the picture's horizon line, centre and depth scale
+  const toGround = (x, y) => { const k = y - HY; return [(x - CX) / k, C / k]; };
+  const toScreen = (X, D) => { const k = C / D; return [CX + X * k, HY + k, k]; };
+  // from the player's feet, bending round to a spot on the pavement in front of the customer
+  const A = toGround(466, 549), B = toGround(642, 534), E = toGround(716, 445);
+  const pts = [];
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200, u = 1 - t;
+    pts.push([u * u * A[0] + 2 * u * t * B[0] + t * t * E[0], u * u * A[1] + 2 * u * t * B[1] + t * t * E[1]]);
+  }
+  const len = [0];
+  for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = len[len.length - 1];
+  function at(s) {                                          // point and direction at a distance along the path
+    let i = 1; while (i < len.length - 1 && len[i] < s) i++;
+    const f = (s - len[i - 1]) / (len[i] - len[i - 1] || 1);
+    const p = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+    const d = [pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]]; const m = Math.hypot(d[0], d[1]) || 1;
+    return { p, t: [d[0] / m, d[1] / m] };
+  }
+  const GAP = 0.215, W = 0.135, H = 0.075, T = 0.078;        // spacing and chevron size, in floor units
+  const shape = [[-H, -W], [-H + T, -W], [H, 0], [-H + T, W], [-H, W], [H - T, 0]];
+  const n = Math.ceil(L / GAP) + 1;
+  const glow = [], face = [];
+  // the spot to walk to: a ring on the floor in front of the customer
+  const ring = document.createElementNS(NS, 'ellipse');
+  const e = toScreen(E[0], E[1]);
+  ring.setAttribute('cx', e[0]); ring.setAttribute('cy', e[1]); ring.setAttribute('rx', 0.19 * e[2]); ring.setAttribute('ry', 0.19 * e[2] * e[2] / C);
+  ring.setAttribute('fill', 'rgba(99,232,127,.45)'); ring.setAttribute('stroke', '#1c8a3f'); ring.setAttribute('stroke-width', 4); ring.setAttribute('class', 'ringpulse');
+  g.appendChild(ring);
+  // each arrow is a pale glow under a green face; all the glows go in first so no glow covers a face
+  function poly(list, attrs) {
+    const el = document.createElementNS(NS, 'polygon');
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    g.appendChild(el); list.push(el);
+  }
+  for (let i = 0; i < n; i++) poly(glow, { fill: 'none', stroke: '#d6ffd9', 'stroke-width': 9, 'stroke-linejoin': 'round' });
+  for (let i = 0; i < n; i++) poly(face, { fill: '#63e87f', stroke: '#1c8a3f', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  const END = L - 0.36;                                     // the arrows stop short of the ring
+  function draw(phase) {
+    for (let i = 0; i < n; i++) {
+      const s = i * GAP + phase;
+      const show = s > 0.02 && s < END;
+      glow[i].style.display = face[i].style.display = show ? '' : 'none';
+      if (!show) continue;
+      const { p, t } = at(s), nx = -t[1], ny = t[0];
+      const points = shape.map(([a, b]) => { const q = toScreen(p[0] + a * t[0] + b * nx, p[1] + a * t[1] + b * ny); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+      const fade = Math.min(1, s / 0.16, (END - s) / 0.14);
+      glow[i].setAttribute('points', points); face[i].setAttribute('points', points);
+      glow[i].setAttribute('opacity', (0.55 * fade).toFixed(2)); face[i].setAttribute('opacity', fade.toFixed(2));
+    }
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  (function tick(now) { draw(still ? GAP / 2 : (((now - t0) / 1000) * 0.22 + GAP / 2) % GAP); if (!still) requestAnimationFrame(tick); })(t0);
+})();
+</script>
+<script>
+// The guide line (state line): one see-through band laid out on the floor and drawn in perspective, ending in one
+// arrowhead whose tip touches the spot. A lighter dash runs along it toward the spot.
+(function () {
+  const g = document.getElementById('gline');
+  if (!g) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const HY = 228, CX = 480, C = 800;
+  const toGround = (x, y) => { const k = y - HY; return [(x - CX) / k, C / k]; };
+  const toScreen = (X, D) => { const k = C / D; return [CX + X * k, HY + k]; };
+  const A = toGround(425, 548), B = toGround(600, 545), E = toGround(712, 440);
+  const pts = [];
+  for (let i = 0; i <= 120; i++) { const t = i / 120, u = 1 - t;
+    pts.push([u*u*A[0] + 2*u*t*B[0] + t*t*E[0], u*u*A[1] + 2*u*t*B[1] + t*t*E[1]]); }
+  const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  const L = len[len.length - 1];
+  const HALF = 0.1, HEAD_L = 0.32, HEAD_W = 0.24, START = 0.02;   // floor units
+  const bodyEnd = L - HEAD_L;
+  const left = [], right = [], mid = [];
+  let tEnd = [1, 0];
+  for (let i = 0; i < pts.length; i++) {
+    if (len[i] < START || len[i] > bodyEnd) continue;
+    const j = Math.min(i + 1, pts.length - 1), k = Math.max(i - 1, 0);
+    let tx = pts[j][0] - pts[k][0], ty = pts[j][1] - pts[k][1]; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m; tEnd = [tx, ty];
+    const nx = -ty, ny = tx, p = pts[i];
+    left.push(toScreen(p[0] + nx*HALF, p[1] + ny*HALF)); right.push(toScreen(p[0] - nx*HALF, p[1] - ny*HALF)); mid.push(toScreen(p[0], p[1]));
+  }
+  const last = pts.filter((_, i) => len[i] <= bodyEnd).pop();
+  const nx = -tEnd[1], ny = tEnd[0];
+  const tip = toScreen(E[0], E[1]);
+  const hl = toScreen(last[0] + nx*HEAD_W, last[1] + ny*HEAD_W), hr = toScreen(last[0] - nx*HEAD_W, last[1] - ny*HEAD_W);
+  const bl = left[left.length-1], br = right[right.length-1];
+  const shape = [...left, bl, hl, tip, hr, br, ...right.slice().reverse()];
+  const ptsAttr = a => a.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; }
+  el('polygon', { points: ptsAttr(shape), fill: 'none', stroke: 'rgba(214,255,217,.2)', 'stroke-width': 10, 'stroke-linejoin': 'round' });
+  el('polygon', { points: ptsAttr(shape), fill: 'rgba(99,232,127,.4)', stroke: 'rgba(28,138,63,.6)', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  const run = el('polyline', { points: ptsAttr(mid), fill: 'none', stroke: 'rgba(255,255,255,.75)', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '26 90' });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  (function tick(now) { run.setAttribute('stroke-dashoffset', still ? 0 : (-(now - t0) / 1000 * 120) % 116); if (!still) requestAnimationFrame(tick); })(t0);
+})();
+</script>
+</body>
+</html>
