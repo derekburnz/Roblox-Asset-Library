@@ -1,0 +1,31 @@
+--!strict
+return function()
+	local Client =
+		game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client")
+	local CounterHop = require(Client:WaitForChild("Effects"):WaitForChild("CounterHop")) :: any
+
+	describe("CounterHop (issue 1725)", function()
+		it("starts where the cat sat and ends on its new spot, on the counter", function()
+			local s0, l0 = CounterHop.along(0, 4, true)
+			expect(s0).to.equal(0)
+			expect(l0).to.be.near(0, 1e-9)
+			local s1, l1 = CounterHop.along(1, 4, true)
+			expect(s1).to.equal(1)
+			expect(l1).to.be.near(0, 1e-9)
+		end)
+		it("hops at the middle and not with the hop off", function()
+			local _, top = CounterHop.along(0.5, 4, true)
+			expect(top).to.be.near(CounterHop.height(4), 1e-9)
+			local _, flat = CounterHop.along(0.5, 4, false)
+			expect(flat).to.equal(0)
+		end)
+		it("eases in, so the first moment barely moves", function()
+			local early = CounterHop.along(0.05, 4, false)
+			expect(early < 0.05).to.equal(true)
+		end)
+		it("keeps a short move's hop small", function()
+			expect(CounterHop.height(0.4)).to.be.near(0.1, 1e-6)
+			expect(CounterHop.height(20)).to.equal(CounterHop.HOP)
+		end)
+	end)
+end

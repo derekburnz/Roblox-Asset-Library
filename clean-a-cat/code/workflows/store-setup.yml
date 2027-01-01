@@ -1,0 +1,90 @@
+# Makes the passes and developer products, sets the server size and puts the store art on the game page, with the
+# keys already saved as secrets (Derek, 2026-11-26 plan page: passes and products "with keys", server size "6 is
+# fine", store art "with keys"). Issues 850 and 851. Script: games/clean-a-cat/tools/opencloud/store-setup.py.
+#
+# Every run without confirm "yes" only lists what is there and prints the plan. A pass cannot be deleted, so the
+# script skips every name the experience already has. Passes, products and server size on live run only on the
+# owner's own word (promotion day), as publishes and switches. The store art goes on the live game page (the page
+# players see), which Derek asked for with "You should be able to do this with keys".
+name: store-setup
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "dev: the dev copy. live: the real game, only on the owner's word"
+        type: choice
+        options: [dev, live]
+        default: dev
+      action:
+        description: "list: what passes and products exist. passes, products: make the missing ones (a pass with an old name is renamed, never made again). server-size: set 6. sale-prices: every made pass and product at its sale price, half its regular price unless SaleRules.SALE_PASSES names one (the launch sale, issues 1032, 2689; an off sale one is put on sale). regular-prices: back to the regular prices. store-art: upload the icon and 4 thumbnails and set them on the page. icons: set each made pass and product's buy prompt picture from assets/clean-a-cat/ui/icons/shop (issue 1122; approved files only). description: set the game page text from assets/clean-a-cat/store/description-2026-12-10.txt and read it back. pass-text: set each made pass's store words to its text in store-setup.py (only: pass keys, empty for all) and read them back"
+        type: choice
+        options: [list, passes, products, pass-text, icons, sale-prices, regular-prices, server-size, store-art, description]
+        default: list
+      confirm:
+        description: "yes to make or change anything; anything else only prints the plan"
+        required: false
+        default: ""
+      only:
+        description: "icons: 1 to 20 keys, comma separated (e.g. DoubleCoins,TripleCoins), per the image gate's run rule; empty plan lists all. pass-text, passes, products, regular-prices: our keys to touch, empty for all. sale-prices: our keys to put on sale; with confirm yes an empty list is refused (issue 4243)"
+        required: false
+        default: ""
+      owner_go_ahead:
+        description: "Live only: Derek's own words that say this may happen (for example: make the live passes and products). A live run with confirm yes and this empty stops before it changes anything; list and a plan need none"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-setup
+  cancel-in-progress: false
+
+env:
+  UNIVERSE_ID: ${{ inputs.target == 'live' && (vars.ROBLOX_UNIVERSE_ID || '0') || (vars.ROBLOX_DEV_UNIVERSE_ID || '0') }}
+  PLACE_ID: ${{ inputs.target == 'live' && (vars.ROBLOX_PLACE_ID || '0') || (vars.ROBLOX_DEV_PLACE_ID || '0') }}
+
+jobs:
+  setup:
+    name: Store setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      # (issues 1438 and 1450) A change to the live game happens only on the owner's word, written on the run.
+      - name: Owner's go-ahead for a live change
+        if: inputs.target == 'live' && inputs.action != 'list'
+        env:
+          GO_AHEAD: ${{ inputs.owner_go_ahead }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          # read as the script reads it (spaces and capitals ignored); without yes the run only prints the plan
+          if [ "$(printf '%s' "$CONFIRM" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')" != yes ]; then
+            exit 0
+          fi
+          if [ -z "$(printf '%s' "$GO_AHEAD" | tr -d '[:space:]')" ]; then
+            echo "::error::Changing the live game's store needs owner_go_ahead: Derek's own words that say so. Nothing was made or changed."
+            exit 1
+          fi
+          echo "- Owner's go-ahead, as written on this run: $(printf '%s' "$GO_AHEAD" | tr -d '`<>|\r\n' | cut -c1-300)" >> "$GITHUB_STEP_SUMMARY"
+      # The store art images pass the same approval as upload-asset.yml: main's two lists, read by the script.
+      - name: Copy main's upload approval lists
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git show FETCH_HEAD:.github/upload-allow.txt >"$RUNNER_TEMP/allow" 2>/dev/null || : >"$RUNNER_TEMP/allow"
+          git show FETCH_HEAD:.github/upload-blocked.txt >"$RUNNER_TEMP/blocked" 2>/dev/null || : >"$RUNNER_TEMP/blocked"
+      - name: Run
+        env:
+          UPLOAD_ALLOW: ${{ runner.temp }}/allow
+          UPLOAD_BLOCKED: ${{ runner.temp }}/blocked
+          KEY_GROUP: ${{ secrets.ROBLOX_GROUP_KEY }}
+          KEY_OWNER: ${{ secrets.OWNER_KEY }}
+          TARGET: ${{ inputs.target }}
+          ACTION: ${{ inputs.action }}
+          CONFIRM: ${{ inputs.confirm }}
+          ONLY: ${{ inputs.only }}
+          GROUP_ID: ${{ vars.ROBLOX_GROUP_ID || '0' }}
+          ART_DIR: assets/clean-a-cat/store/picked-2026-11-26
+          DESCRIPTION_FILE: assets/clean-a-cat/store/description-2026-12-10.txt
+        run: python3 games/clean-a-cat/tools/opencloud/store-setup.py

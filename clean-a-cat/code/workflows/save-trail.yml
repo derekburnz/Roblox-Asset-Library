@@ -1,0 +1,70 @@
+# Did a stored save ever hold less than the copy before it (issue 4721)? For a report like "my progress resets on each
+# rejoin" that no replay shows: it reads the hourly copies Roblox keeps of the owner's own save and of a small sample,
+# in a real Roblox server (tools/opencloud/SaveTrail.luau), and says kept, lost, went back or reset.
+# Read only: it never writes a save, publishes nothing and restarts nothing. The log is public, so it holds words only:
+# never a name, a user id or a number of players.
+# Start it from the Actions tab (save-trail > Run workflow) or from a thread, then read the job summary.
+# Needs: a key with luau-execution-sessions Write, the same secrets publish.yml uses for its smoke test.
+name: save-trail
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "live: the real game. dev: the dev copy. studio: what Studio playtests of the dev copy save"
+        type: choice
+        options: [live, dev, studio]
+        default: live
+      report:
+        description: "When a player reported the loss, as a UTC minute (2026-12-27T11:04): each of the owner's copies then says before or after it"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-trail
+  cancel-in-progress: false
+
+env:
+  GAME_DIR: games/clean-a-cat
+
+jobs:
+  read:
+    name: Save trail
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UNIVERSE_ID: ${{ inputs.target != 'live' && (vars.ROBLOX_DEV_UNIVERSE_ID || '0') || (vars.ROBLOX_UNIVERSE_ID || '0') }}
+      PLACE_ID: ${{ inputs.target != 'live' && (vars.ROBLOX_DEV_PLACE_ID || '0') || (vars.ROBLOX_PLACE_ID || '0') }}
+      ROBLOX_PUBLISH_KEY: ${{ inputs.target != 'live' && (secrets.ROBLOX_GROUP_KEY || secrets.ROBLOX_PUBLISH_KEY || secrets.OWNER_KEY) || (secrets.ROBLOX_PUBLISH_KEY || secrets.OWNER_KEY) }}
+      TARGET: ${{ inputs.target }}
+      REPORT: ${{ inputs.report }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read the stored copies
+        working-directory: ${{ env.GAME_DIR }}
+        run: |
+          out=$(mktemp)
+          code=0
+          suffix=
+          [ "$TARGET" != studio ] || suffix=_dev
+          at=0
+          if [ -n "$REPORT" ]; then
+            case "$REPORT" in *[!0-9T:-]*) echo "::error::report must be a UTC minute such as 2026-12-27T11:04"; exit 1 ;; esac
+            at=$(date -u -d "$REPORT" +%s)
+          fi
+          script=$(mktemp)
+          sed -e "s/^local SUFFIX = \"\"/local SUFFIX = \"$suffix\"/" -e "s/^local REPORT = 0/local REPORT = $at/" \
+            tools/opencloud/SaveTrail.luau >"$script"
+          bash tools/opencloud/run-luau.sh "$script" latest >"$out" 2>&1 || code=$?
+          cat "$out"
+          {
+            echo "### Save trail, $TARGET"
+            echo '```'
+            grep -E "^(Owner's save|Other saves|- )" "$out" || echo "Nothing was read (code $code)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

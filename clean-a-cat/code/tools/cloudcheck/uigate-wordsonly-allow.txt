@@ -1,0 +1,24 @@
+# UI gate `wordsonly` (issues 4242, 4263): buttons that show words and no picture, and may stay that way.
+# One a line: where "words" # reason. `where` is a part of the button's path in the gate report (`*` for any
+# button), "words" its words as the report prints them, with `*` for any run of letters. A button listed here stays
+# in the report, marked allowed. A new words-only button gets a picture first (UI/ButtonPic); a line here needs a
+# reason: its picture is drawn in code (the rule sees only image pieces), it is a price on a card that carries the
+# picture, or the smallest screens leave no room for it. Take a line out when the button gets its picture.
+#
+# where                                   "words"            # reason
+
+# For good: the picture is there, where the rule cannot see it or just out of its reach.
+GiveUpBar/GiveUp "Give up" # its picture is the left arrow drawn in code from two bars, which is no image piece
+SceneSkip/Skip "Skip" # its picture is the fast forward disc, two arrows drawn in code from bars, which is no image piece
+GiveUpBar/GiveUp "Sure?" # the same button asking once more, the same drawn arrow beside the word
+Shop/Holder/Card/Stack/Body/Passes/Cards/ "* Robux" # a Robux price on its item's card: the item's picture and name stand on the card over it, and Roblox's own purchase prompt follows the tap
+Starter/Holder/Card/Stack/Body/BuyRow/Buy "* Robux · Get pack" # the Starter pack's one buy button, a Robux price under the pack's own pictures; Roblox's own purchase prompt follows the tap
+Recap/CardHolder/Card/Stack/Body/Right/Foot/NextCat "Claim!" # claimPic gives it the coin where the row has room; on a row with none, the coins won stand right before it with their coin picture
+Recap/StripHolder/Strip/NextCat "Claim!" # the one line card: the coins won stand right before the button with their coin picture, and the strip squeezes its paddings to fit a phone
+IndexTabs/Holder/Card/Stack/Body/Stack/Main/Legend/Jump "*" # a rarity jump's picture is its rarity's own colour: the colour strip and the bar drawn in code on the pill, which are no image pieces; a rarity has no other picture anywhere in the game
+Pets/Holder/Card/Stack/Body/Columns/Own/Head/Crates/LookInside "Open" # the crate's own picture stands on the same small card, left of the count; a second crate inside the button would say it twice
+Pets/Holder/Card/Stack/Body/Columns/Own/Head/Crates/LookInside "Look inside" # as Open: the same button on the same card before crateOpenNow
+Expeditions/Holder/Card/Stack/Body/Board/Columns/Crew/Foot/Best "Auto fill" # expeditionPics gives it the bolt; on the smallest phone the button has no room for it beside the words at 14 px
+Expeditions/Holder/Card/Stack/Body/Board/Columns/Crew/Foot/Start "Expeditions full" # the start button while it cannot start, greyed out; expeditionPics gives it the lock where it fits, and a phone has no room beside these two words
+Profile/Holder/Card/Stack/Body/Head/Tabs/Tab_ "*" # profileTabPics gives each tab its picture; with the comfort text size on a phone the words fill the tab and stand alone
+Supplies/Holder/Card/Stack/Body/ "✓ Using" # supplyPics gives it the tick picture; with the comfort text size on a phone the word fills the button and keeps its typed tick
